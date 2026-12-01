@@ -1,0 +1,67 @@
+/* Context Network — design tokens.
+ *
+ * The values below are the approved product tokens from the Context Network
+ * mockup (mockup/src/app/globals.css) and the product's own token sheet
+ * (src/app/globals.css). Do not introduce a second vocabulary: the website is
+ * meant to look like another surface of the same product.
+ */
+:root {
+  /* Colour */
+  --bg: #f3f1ec;
+  --surface: #fbfaf7;
+  --surface-2: #ebe8e1;
+  --ink: #141413;
+  --ink-2: #33312d;
+  --muted: #5b5750;
+  --line: #d9d5cc;
+  --line-strong: #b6b0a4;
+  --accent: #c43d16;
+  --accent-hover: #a8320f;
+  --accent-soft: #f5e2d8;
+  --ok: #2f5d46;
+
+  /* Type */
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-body: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --fs-meta: 15px;
+  --fs-small: 16px;
+  --fs-body: 18px;
+  --fs-lead: clamp(19px, 1.1vw + 13px, 22px);
+  --fs-h3: clamp(21px, 0.8vw + 16px, 25px);
+  --fs-h2: clamp(26px, 1.4vw + 18px, 34px);
+  --fs-h1: clamp(34px, 2.6vw + 20px, 54px);
+  --fs-display: clamp(44px, 5vw + 18px, 92px);
+
+  /* Space: the product's 4px ladder */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+
+  /* Shape and layout */
+  --r: 4px;
+  --r-btn: 6px;
+  --measure: 68ch;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --container: 1240px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --header-h: 76px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --s5: 20px;
+    --s6: 28px;
+    --s7: 40px;
+    --s8: 56px;
+    --s9: 72px;
+    --header-h: 64px;
+  }
+}

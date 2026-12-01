@@ -1,0 +1,253 @@
+---
+import BrandMark from "../ui/BrandMark.astro";
+import Glyph from "../ui/Glyph.astro";
+---
+<figure class="preview">
+  <div class="preview-chrome">
+    <span class="preview-brand">
+      <BrandMark size={18} />
+      Discover
+    </span>
+    <span class="preview-tag">Interface preview</span>
+  </div>
+
+  <div class="preview-art" aria-hidden="true">
+    <svg viewBox="0 0 800 250" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <rect width="800" height="250" fill="#1b1b19"></rect>
+      <g stroke="#efe9dd" stroke-width="0.7" opacity="0.72">
+        {
+          Array.from({ length: 27 }).map((_, i) => (
+            <line x1="400" y1="55" x2={i * 38 - 110} y2="280" />
+          ))
+        }
+        {
+          Array.from({ length: 9 }).map((_, i) => (
+            <line x1="0" y1={72 + i * i * 3.2} x2="800" y2={72 + i * i * 3.2} />
+          ))
+        }
+      </g>
+      <rect x="395" y="66" width="10" height="10" fill="#d24a20"></rect>
+    </svg>
+  </div>
+
+  <div class="preview-content">
+    <div class="preview-topline">
+      <span class="meta">Studio · Berlin</span>
+      <span class="badge badge-internal">
+        <Glyph type="internal" size={12} />
+        On this network · verified
+      </span>
+    </div>
+
+    <p class="preview-title">You should know Orbita Studio.</p>
+
+    <p class="preview-reason">
+      Their recent work on spatial audiovisual systems overlaps with your
+      exploration of generative sound environments. Your backgrounds are
+      different, but your approaches could complement each other.
+    </p>
+
+    <div class="preview-found">
+      <p class="preview-label">How your agent found them</p>
+      <ol class="preview-trail">
+        <li>
+          Explored the web for studios working with generative installations,
+          because of Resonant Spaces.
+        </li>
+        <li>
+          Found Orbita Studio's site, orbita.studio, and their project Spatial
+          Dialogues.
+        </li>
+        <li class="is-link">
+          Identified a verified profile on this network with the same official
+          domain.
+        </li>
+      </ol>
+    </div>
+
+    <div class="preview-actions" aria-hidden="true">
+      <span class="fake-btn">Open their profile</span>
+      <span class="fake-btn fake-btn-ghost">Why this?</span>
+    </div>
+  </div>
+
+  <figcaption class="preview-caption">
+    <span class="meta">Development preview</span>
+    <span>
+      Rebuilt from the product mockup. Synthetic data; nothing here is
+      interactive.
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .preview {
+    margin: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .preview-chrome {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px var(--s3);
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-2);
+  }
+
+  .preview-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .preview-tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .preview-art {
+    border-bottom: 1px solid var(--line);
+    aspect-ratio: 16 / 5;
+    overflow: hidden;
+  }
+
+  .preview-art svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .preview-content {
+    display: grid;
+    gap: 14px;
+    padding: clamp(16px, 2.4vw, 22px);
+  }
+
+  .preview-topline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2);
+  }
+
+  .preview-title {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.1vw, 30px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+
+  .preview-reason {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .preview-found {
+    display: grid;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .preview-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .preview-trail {
+    display: grid;
+    gap: 9px;
+    margin-left: 5px;
+    padding-left: 16px;
+    border-left: 1px solid var(--line-strong);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+
+  .preview-trail li {
+    position: relative;
+  }
+
+  .preview-trail li::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: -21px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--ink);
+  }
+
+  .preview-trail li.is-link::before {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    padding-top: 2px;
+  }
+
+  .fake-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 1px solid var(--ink);
+    border-radius: var(--r-btn);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 14px;
+    line-height: 1.2;
+    pointer-events: none;
+  }
+
+  .fake-btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+
+  .preview-caption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .preview-caption .meta {
+    font-size: 12px;
+  }
+
+  @media (max-width: 520px) {
+    .preview-reason {
+      font-size: 15px;
+    }
+
+    .preview-trail {
+      font-size: 12px;
+    }
+  }
+</style>

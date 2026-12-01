@@ -1,0 +1,234 @@
+---
+import SectionIntro from "../ui/SectionIntro.astro";
+import ProductShot from "../ui/ProductShot.astro";
+import discoverDesktop from "../../assets/product/discover-desktop.png";
+import discoverMobile from "../../assets/product/discover-mobile.png";
+import contextDesktop from "../../assets/product/context-desktop.png";
+import contextMobile from "../../assets/product/context-mobile.png";
+import introDesktop from "../../assets/product/intro-desktop.png";
+import introMobile from "../../assets/product/intro-mobile.png";
+---
+<section class="section section--surface" id="product" aria-labelledby="product-title">
+  <div class="container">
+    <SectionIntro
+      eyebrow="04 · The product"
+      title="Designed as a place to explore, not a directory to search."
+      intro="These screens come from the development mockup. They show the interface and the intended flow with synthetic data, not a live account."
+      headingId="product-title"
+    />
+
+    <div class="showcase-main">
+      <ProductShot
+        desktop={discoverDesktop}
+        mobile={discoverMobile}
+        label="Discover · the home"
+        alt="Development preview of the Discover screen: a featured card for Orbita Studio with the reason it was suggested and the trail of sources the agent used, followed by people and organisations worth exploring."
+        caption="The home opens from stored Discoveries, not a live search. Synthetic data."
+      />
+      <div class="showcase-copy">
+        <div class="showcase-copy-head">
+          <p class="showcase-kicker">A home that opens with discoveries</p>
+          <h3>Each card begins with why it is here.</h3>
+        </div>
+        <div class="showcase-copy-body">
+          <p>
+            The first screen is a set of cards, not a feed. People, studios,
+            organisations and external opportunities arrive with a reason and a
+            source. You can open one, save it, ignore it or ask why.
+          </p>
+          <ul class="checklist">
+            <li>
+              Internal and external results sit side by side, marked by the same
+              small language.
+            </li>
+            <li>
+              Every card is designed to state what it was drawn from and where it
+            came from.
+            </li>
+            <li>Nothing is ranked by likes, followers or engagement.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="showcase-details">
+      <article class="showcase-detail">
+        <ProductShot
+          desktop={contextDesktop}
+          mobile={contextMobile}
+          label="My Context"
+          alt="Development preview of My Context: a written interpretation of the member's work, with an editable summary of disciplines, interests, projects and sources."
+          caption="A readable interpretation, with the topics and sources behind it. Synthetic data."
+        />
+        <div class="detail-copy">
+          <p class="showcase-kicker">Transparency, not a black box</p>
+          <h3>The agent's understanding, open to correction.</h3>
+          <p>
+            My Context shows the summary the agent is working from, with the
+            disciplines, interests, projects and sources behind it. You can edit
+            any of it, remove a topic or exclude something from suggestions.
+          </p>
+        </div>
+      </article>
+
+      <article class="showcase-detail">
+        <ProductShot
+          desktop={introDesktop}
+          mobile={introMobile}
+          label="Request an introduction"
+          alt="Development preview of an introduction request: a drafted message to Orbita Studio, a personal note, and a notice that the request stays pending until the recipient accepts."
+          caption="The draft is editable; the request is pending until the other person accepts."
+        />
+        <div class="detail-copy">
+          <p class="showcase-kicker">Mutual consent</p>
+          <h3>A connection that starts with consent.</h3>
+          <p>
+            The agent drafts the introduction request from both contexts. You
+            edit and approve it. The recipient sees your public profile and the
+            projects you chose to share, never your contact details or private
+            Context. They can decline without giving a reason.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <p class="showcase-note">
+      <span class="meta">About these screens</span>
+      <span>
+        Every person and organisation shown is fictional. In this build the
+        agent's replies are prepared in advance; they are not live AI output.
+        The product labels simulated content in the interface.
+      </span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .showcase-main {
+    display: grid;
+    gap: var(--s5);
+  }
+
+  .showcase-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: var(--s4) var(--s6);
+    padding-top: var(--s5);
+    border-top: 1px solid var(--line-strong);
+    align-items: start;
+  }
+
+  .showcase-kicker {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+    padding-top: 4px;
+  }
+
+  .showcase-copy h3 {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 1.6vw + 18px, 32px);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    font-weight: 400;
+    max-width: 22ch;
+    margin-top: 10px;
+  }
+
+  .showcase-copy-body p {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 56ch;
+  }
+
+  .checklist {
+    display: grid;
+    gap: 8px;
+    margin-top: var(--s3);
+    padding-top: var(--s4);
+    border-top: 1px solid var(--line);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .checklist li {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .checklist li::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .showcase-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 48px);
+    margin-top: clamp(48px, 6vw, 72px);
+    align-items: start;
+  }
+
+  .showcase-detail {
+    display: grid;
+    gap: var(--s4);
+  }
+
+  .detail-copy h3 {
+    font-family: var(--font-display);
+    font-size: clamp(23px, 1.2vw + 17px, 29px);
+    line-height: 1.18;
+    letter-spacing: -0.012em;
+    font-weight: 400;
+    margin-top: 6px;
+    max-width: 24ch;
+  }
+
+  .detail-copy p:not(.showcase-kicker) {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .showcase-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-top: clamp(40px, 5vw, 56px);
+    padding-top: var(--s4);
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .showcase-note .meta {
+    font-size: 13px;
+  }
+
+  @media (max-width: 1080px) {
+    .showcase-details {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .showcase-detail {
+      max-width: 720px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .showcase-copy {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s4);
+    }
+  }
+</style>

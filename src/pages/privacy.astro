@@ -1,0 +1,267 @@
+---
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { site } from "../config/site";
+
+const toc = [
+  { href: "#who", label: "Who we are" },
+  { href: "#site", label: "What this site is" },
+  { href: "#data", label: "What we process" },
+  { href: "#survey", label: "The research survey" },
+  { href: "#cookies", label: "Cookies" },
+  { href: "#recipients", label: "Who else sees it" },
+  { href: "#transfers", label: "Transfers outside the EU" },
+  { href: "#retention", label: "How long we keep it" },
+  { href: "#rights", label: "Your rights" },
+  { href: "#children", label: "Children" },
+  { href: "#changes", label: "Changes" },
+  { href: "#contact", label: "Contact" },
+];
+---
+<LegalLayout
+  title="Privacy Policy"
+  description="How the Context Network website handles personal data, including the research survey hosted on Google Forms."
+  toc={toc}
+>
+  <p>
+    This policy explains how this website handles personal data. It covers
+    <strong>contextnet.work</strong> only. It does not describe the Context
+    Network product: the product is invite-only, registration is closed, and it
+    will have its own notice before access opens.
+  </p>
+
+  <h2 id="who">Who we are</h2>
+  <p>
+    Context Network is an independent software project in development in Berlin,
+    Germany. The legal entity operating this website, its registered address and
+    its representative have not yet been confirmed. Those details will appear
+    here and in the <a href="/imprint">imprint</a> before the website is
+    published.
+  </p>
+  <p>
+    We have not appointed a data protection officer. A dedicated privacy contact
+    will be published here before publication. Until then, this page is a draft
+    and must not be relied on as the final notice.
+  </p>
+  <p>
+    You can complain to the supervisory authority competent for our
+    establishment. For Berlin, this is the
+    <a
+      href={site.legal.supervisoryAuthority.url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {site.legal.supervisoryAuthority.name}
+      <span aria-hidden="true">↗</span>
+      <span class="sr-only">(opens in a new tab)</span>
+    </a>.
+  </p>
+
+  <h2 id="site">What this site is</h2>
+  <p>
+    This is a static website that describes Context Network and links to a
+    research survey. It does not create accounts, provide the product, accept
+    payments or run a content management system. It does not set cookies and
+    does not use analytics or advertising.
+  </p>
+
+  <h2 id="data">What we process, and why</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Processing</th>
+        <th>Data</th>
+        <th>Legal basis</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Delivering the website and keeping it secure</td>
+        <td>
+          Technical request data processed by the hosting provider, such as IP
+          address, requested URL, time and user agent
+        </td>
+        <td>
+          Legitimate interests, Art. 6(1)(f) GDPR: making the site available and
+          protecting it from abuse
+        </td>
+      </tr>
+      <tr>
+        <td>Answering a message you send us</td>
+        <td>Your email address and the content of your message</td>
+        <td>
+          Legitimate interests or steps prior to a contract, depending on the
+          request
+        </td>
+      </tr>
+      <tr>
+        <td>The research survey</td>
+        <td>
+          Your answers, and any contact details you choose to provide to
+          register interest in the pilot
+        </td>
+        <td>Consent, Art. 6(1)(a) GDPR</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    We do not run marketing, profiling for advertising, automated
+    decision-making with legal effect, or tracking across other websites. We do
+    not sell personal data.
+  </p>
+  <p>
+    The website does not currently publish an email address. When one is added,
+    this section will name the provider that handles it before publication.
+  </p>
+
+  <h2 id="survey">The research survey</h2>
+  <p>
+    The survey is hosted by Google Forms and opens in a new tab. When you follow
+    the link, you leave this website and Google's terms and privacy policy
+    apply. We receive the responses through Google.
+  </p>
+  <p>
+    The survey asks how you find people, studios, events and opportunities
+    today, and what you would want from a network built around context. At the
+    end you can provide an email address to register interest in the closed
+    pilot. Providing it is optional. We use the responses to understand the
+    problem and to decide who to invite. We do not use them for advertising and
+    do not add you to a marketing list.
+  </p>
+  <p>
+    Please do not include sensitive personal information in free-text answers.
+    If you want a response about your own data, use the contact route in the
+    imprint rather than the survey.
+  </p>
+  <p>
+    Google may process survey data outside the European Economic Area. See
+    <a
+      href="https://policies.google.com/privacy"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Google's privacy policy
+      <span aria-hidden="true">↗</span>
+      <span class="sr-only">(opens in a new tab)</span>
+    </a>
+    for Google's own practices.
+  </p>
+
+  <h2 id="cookies">Cookies and similar technologies</h2>
+  <p>
+    This website does not set cookies, does not use local storage for tracking,
+    and does not load analytics, advertising pixels or third-party scripts. The
+    fonts are served from this domain. The only third-party request happens when
+    you choose to open the survey, which leaves this site for Google's domain.
+  </p>
+  <p>
+    Because the website does not set non-essential cookies, it does not show a
+    cookie banner. If that changes, this section and the consent mechanism will
+    change before the code does.
+  </p>
+
+  <h2 id="recipients">Who else sees it</h2>
+  <p>The website relies on a small number of service providers:</p>
+  <ul>
+    <li>
+      <strong>Cloudflare</strong> hosts the website and serves it through its
+      network. Cloudflare processes technical request data to deliver the site
+      and protect it. Its
+      <a
+        href="https://www.cloudflare.com/privacypolicy/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        privacy policy
+        <span aria-hidden="true">↗</span>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+      applies to its own processing.
+    </li>
+    <li>
+      <strong>Google</strong> hosts the research survey on Google Forms, as
+      described above.
+    </li>
+    <li>
+      <strong>An email provider</strong> will process messages if you write to
+      the address published in the imprint. The provider will be named here
+      before publication.
+    </li>
+  </ul>
+  <p>
+    We do not sell, rent or trade personal data. We do not share it with
+    advertisers.
+  </p>
+
+  <h2 id="transfers">Transfers outside the EU</h2>
+  <p>
+    Cloudflare and Google are international providers and may process data
+    outside the European Economic Area. Where a transfer requires safeguards,
+    we rely on the mechanisms offered by the provider and confirmed for our
+    account. The specific contractual references are being confirmed before
+    publication.
+  </p>
+  <p>
+    The website itself is served from Cloudflare's network. We do not operate a
+    separate application server for this site.
+  </p>
+
+  <h2 id="retention">How long we keep it</h2>
+  <ul>
+    <li>
+      <strong>Technical request data</strong> is retained by Cloudflare
+      according to the configuration of our account. We do not keep a separate
+      copy. The retention period is being confirmed before publication.
+    </li>
+    <li>
+      <strong>Survey responses</strong> are kept for the research and pilot
+      recruitment, and deleted when they are no longer needed. A specific
+      retention period is being confirmed before publication.
+    </li>
+    <li>
+      <strong>Messages</strong> are kept only as long as needed to answer them,
+      then deleted. The email provider's retention is being confirmed before
+      publication.
+    </li>
+  </ul>
+
+  <h2 id="rights">Your rights</h2>
+  <p>
+    If the GDPR applies, you have the right to access your personal data, to
+    have it corrected or erased, to restrict or object to its processing, and to
+    receive it in a portable format. Where processing is based on consent, you
+    can withdraw consent at any time; withdrawal does not affect processing that
+    happened before it.
+  </p>
+  <p>
+    To exercise these rights, use the contact route published in the
+    <a href="/imprint">imprint</a>. We answer within one month, as required by
+    Art. 12(3) GDPR. You can also complain to the supervisory authority named
+    above or to the authority in your own country.
+  </p>
+  <p>
+    There is no automated decision-making with legal or similarly significant
+    effects on this website.
+  </p>
+
+  <h2 id="children">Children</h2>
+  <p>
+    This website is intended for professional audiences and is not directed at
+    children. The survey is intended for adults. We do not knowingly collect
+    personal data from children. If you believe a child has provided data,
+    contact us through the imprint and we will delete it.
+  </p>
+
+  <h2 id="changes">Changes</h2>
+  <p>
+    The version and date are at the top of this page. Material changes will be
+    published here. The website does not create accounts, so we cannot notify
+    you by email; please check this page if you want to follow changes.
+  </p>
+
+  <h2 id="contact">Contact</h2>
+  <p>
+    The operator's legal details and a dedicated privacy contact are not yet
+    confirmed. They will be published here and in the imprint before the
+    website is published. This policy has not been reviewed by legal counsel.
+  </p>
+</LegalLayout>

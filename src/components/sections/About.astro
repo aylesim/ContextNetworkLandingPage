@@ -1,0 +1,150 @@
+---
+import BrandMark from "../ui/BrandMark.astro";
+import { site } from "../../config/site";
+---
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-copy">
+        <p class="eyebrow">07 · About</p>
+        <h2 class="section-title" id="about-title">
+          An independent project, being built in Berlin.
+        </h2>
+        <p class="lead about-lead">
+          Context Network started from a simple frustration: the most useful
+          people and opportunities are often the ones you would never think to
+          search for.
+        </p>
+        <p class="body">
+          Professional networks are organised around titles and existing
+          contacts, while the work that matters crosses disciplines and scenes.
+          We are building a different kind of network, one that starts from what
+          someone actually does and explains every connection it proposes.
+        </p>
+        <p class="body">
+          It is early, deliberately small, and being developed with the people
+          it is meant for. The product is invite-only. Registration stays closed
+          until the core capabilities and the legal foundations are ready.
+        </p>
+      </div>
+
+      <aside class="about-aside" aria-label="Project facts">
+        <div class="about-mark">
+          <BrandMark size={52} />
+          <p class="meta">
+            The mark: a web result, a link, and a member. A filled dot is on the
+            network; a ring is found on the web.
+          </p>
+        </div>
+
+        <dl class="facts">
+          <div>
+            <dt>Based in</dt>
+            <dd>{site.legal.city}, {site.legal.country}</dd>
+          </div>
+          <div>
+            <dt>Stage</dt>
+            <dd>Early development. The closed pilot is not yet open.</dd>
+          </div>
+          <div>
+            <dt>Team</dt>
+            <dd>
+              {site.legal.founders[0]}, product and engineering.<br />
+              {site.legal.founders[1]}, operations.
+            </dd>
+          </div>
+          <div>
+            <dt>Name</dt>
+            <dd>Context Network is a working name.</dd>
+          </div>
+          <div>
+            <dt>Contact</dt>
+            <dd>
+              <a
+                class="link"
+                href={site.survey.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Through the research survey
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(40px, 6vw, 88px);
+    align-items: start;
+  }
+
+  .about-copy .section-title {
+    max-width: 16ch;
+  }
+
+  .about-lead {
+    margin-top: var(--s5);
+    max-width: 48ch;
+  }
+
+  .about-copy .body {
+    margin-top: var(--s4);
+    max-width: 52ch;
+  }
+
+  .about-aside {
+    border-top: 1px solid var(--ink);
+  }
+
+  .about-mark {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s4);
+    padding: var(--s5) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .about-mark .meta {
+    max-width: 32ch;
+    padding-top: 4px;
+  }
+
+  .facts > div {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: var(--s4);
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .facts dt {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .facts dd {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 900px) {
+    .about-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-copy .section-title {
+      max-width: 20ch;
+    }
+  }
+</style>

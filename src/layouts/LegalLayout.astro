@@ -1,0 +1,139 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import LegalDraftNotice from "../components/legal/LegalDraftNotice.astro";
+import { site } from "../config/site";
+
+interface TocItem {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  toc: TocItem[];
+}
+
+const { title, description, toc } = Astro.props;
+---
+<BaseLayout title={title} description={description} noindex={site.legal.draft}>
+  <div class="legal-hero">
+    <div class="container">
+      <p class="eyebrow">Legal</p>
+      <h1 class="section-title">{title}</h1>
+      <p class="legal-meta">
+        Version {site.legal.version} · Last updated {site.legal.lastUpdated}
+      </p>
+      {site.legal.draft && <LegalDraftNotice />}
+    </div>
+  </div>
+
+  <div class="legal-body">
+    <div class="container legal-grid">
+      <nav class="legal-toc" aria-label="On this page">
+        <p class="toc-label">On this page</p>
+        <ul>
+          {
+            toc.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <article class="prose">
+        <slot />
+      </article>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .legal-hero {
+    padding-block: clamp(40px, 6vw, 72px) clamp(32px, 4vw, 48px);
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .legal-hero .section-title {
+    max-width: 20ch;
+  }
+
+  .legal-meta {
+    margin-top: var(--s4);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .legal-body {
+    padding-block: clamp(40px, 6vw, 72px) clamp(64px, 8vw, 112px);
+  }
+
+  .legal-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .legal-toc {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    padding-top: 4px;
+  }
+
+  .toc-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-bottom: var(--s3);
+  }
+
+  .legal-toc ul {
+    display: grid;
+    gap: 7px;
+  }
+
+  .legal-toc a {
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--ink-2);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+  }
+
+  .legal-toc a:hover {
+    color: var(--ink);
+    text-decoration-color: var(--line-strong);
+  }
+
+  @media (max-width: 860px) {
+    .legal-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s6);
+    }
+
+    .legal-toc {
+      position: static;
+      padding-bottom: var(--s4);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .legal-toc ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .legal-toc ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
