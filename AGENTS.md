@@ -21,7 +21,7 @@ requests, notifications and messaging are built.
 | --- | --- |
 | Framework | Astro, static output |
 | Language | TypeScript, strict |
-| Styling | The product's plain-CSS tokens and scoped Astro styles |
+| Styling | The product’s plain-CSS tokens and scoped Astro styles |
 | Hosting | Cloudflare Workers Static Assets |
 
 ```bash
@@ -45,7 +45,7 @@ npm run lighthouse   # needs a running preview
    user count, revenue, funding, award, partnership, security certification,
    social profile or email address. If a value is unknown, leave it `null` and
    record it in `docs/production-checklist.md`.
-3. **The visual language is the product's.** Use `src/styles/tokens.css`. The
+3. **The visual language is the product’s.** Use `src/styles/tokens.css`. The
    accent is vermilion `#c43d16` and is reserved for the moment a link forms;
    do not introduce purple gradients, glassmorphism, glows, drop shadows,
    oversized pills, stock photos or decorative AI artwork.

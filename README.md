@@ -9,7 +9,7 @@ This is an independent, static project. It is not part of the Context Network
 application monorepo, does not import it at build time, and deploys on its own.
 
 > **Status: development preview.** The site is built and tested, but it is not
-> ready for production publication. The operator's legal identity, address,
+> ready for production publication. The operator’s legal identity, address,
 > representative and contact mailbox are still unconfirmed. See
 > [`docs/production-checklist.md`](docs/production-checklist.md).
 
@@ -19,7 +19,7 @@ application monorepo, does not import it at build time, and deploys on its own.
 | --- | --- |
 | Framework | Astro 6.4.8, static output |
 | Language | TypeScript, strict |
-| Styling | The product's plain-CSS tokens, scoped Astro styles |
+| Styling | The product’s plain-CSS tokens, scoped Astro styles |
 | Hosting | Cloudflare Workers Static Assets |
 | Images | Astro's Sharp pipeline, WebP, responsive `srcset` |
 | Fonts | Newsreader, Schibsted Grotesk, IBM Plex Mono, self-hosted Latin WOFF2 |
@@ -200,9 +200,9 @@ The last local run, on 1 December 2026:
 | `npm run build` | 4 pages, static, no errors |
 | Playwright | 33/33 passed |
 | axe (WCAG 2.2 AA tags) | 0 violations on `/`, `/privacy`, `/imprint`, `/404` |
-| Lighthouse mobile | Performance 95, Accessibility 100, Best Practices 100, SEO 100 |
+| Lighthouse mobile | Performance 100, Accessibility 100, Best Practices 100, SEO 100 |
 | Lighthouse desktop | Performance 100, Accessibility 100, Best Practices 100, SEO 100 |
-| LCP / CLS | 1.1 s / 0 mobile; 0.3 s / 0 desktop |
+| LCP / CLS | 1.2 s / 0 mobile; 0.3 s / 0 desktop |
 
 Measured with Chrome headless through Lighthouse 13.6, mobile emulation at
 390×844 with 4× CPU throttling, and desktop at 1350×940 with no throttling.

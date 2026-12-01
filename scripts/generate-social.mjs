@@ -49,7 +49,7 @@ p{font-size:22px;color:#33312d;max-width:560px;line-height:1.4}
     <div class="brand">${mark}<span>Context Network</span></div>
     <div class="site">contextnet.work</div>
   </div>
-  <h1>The people you don't know you need to know.</h1>
+  <h1>The people you don’t know you need to know.</h1>
   <div class="bottom">
     <p>An invite-only network being built in Berlin, around what people actually do.</p>
     <div class="legend">

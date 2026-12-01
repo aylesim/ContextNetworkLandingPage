@@ -31,7 +31,7 @@ It is explicitly not a recruiting tool, a job board, a general social feed or a
 chatbot bolted onto a network. Success is the quality of the connections, not
 followers, likes or time spent. The central principle is:
 
-> You shouldn't need to know who or what to look for to discover something that
+> You shouldn’t need to know who or what to look for to discover something that
 > could matter to you.
 
 The intended audience is broad: artists, musicians, designers, developers,
@@ -164,7 +164,7 @@ brief differs, the site follows the repository:
 | "AI-powered discovery and professional connection platform" | An invitation-only network built around Context; the AI agent is currently simulated | Describe the agent as designed to read Context; state the development status explicitly. |
 | "creatives and professionals" | Broader: artists, researchers, developers, organisations, hybrid practices | Address hybrid professional and creative practice, not only creatives. |
 | "Context Engine" | Glossary uses **Context**, **My Context** and the agent; "Context Engine" is older brief language | Use **Context** and **agent**; avoid "Context Engine" as a product term. |
-| Suggested four-step journey | The product's six phases: Discovery, Interest, Drafting, Request, Mutual consent, Introduction | Compress to four honest steps: build Context, agent looks, read the reason, decide what happens next. |
+| Suggested four-step journey | The product’s six phases: Discovery, Interest, Drafting, Request, Mutual consent, Introduction | Compress to four honest steps: build Context, agent looks, read the reason, decide what happens next. |
 | "Product screenshots" | Only the frozen mockup and its screenshots exist; the product is invite-only and not publicly accessible | Use the mockup as a clearly labelled **development preview**, with synthetic data. |
 | "AI-powered" present tense | `docs/capabilities.md` marks `agent`, `external-discovery` and `search` as `finto` | Never claim live AI, live external discovery or live search. |
 | "ContextNetwork" is an early-stage startup | Legal entity not confirmed; a company is being incorporated according to the legal draft | Say "independent software project in development"; do not claim incorporation. |

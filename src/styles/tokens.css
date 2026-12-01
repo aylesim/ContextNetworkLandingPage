@@ -1,7 +1,7 @@
 /* Context Network — design tokens.
  *
  * The values below are the approved product tokens from the Context Network
- * mockup (mockup/src/app/globals.css) and the product's own token sheet
+ * mockup (mockup/src/app/globals.css) and the product’s own token sheet
  * (src/app/globals.css). Do not introduce a second vocabulary: the website is
  * meant to look like another surface of the same product.
  */
@@ -34,7 +34,7 @@
   --fs-h1: clamp(34px, 2.6vw + 20px, 54px);
   --fs-display: clamp(44px, 5vw + 18px, 92px);
 
-  /* Space: the product's 4px ladder */
+  /* Space: the product’s 4px ladder */
   --s1: 4px;
   --s2: 8px;
   --s3: 12px;

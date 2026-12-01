@@ -70,10 +70,10 @@ fonts are copied from `public/fonts`.
 
 | Run | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Mobile (390×844, 4× CPU) | **95** | **100** | **100** | **100** | 1.1 s | 1.1 s | 240 ms | 0 |
+| Mobile (390×844, 4× CPU) | **100** | **100** | **100** | **100** | 1.2 s | 1.2 s | 10 ms | 0 |
 | Desktop (1350×940, no throttling) | **100** | **100** | **100** | **100** | 0.3 s | 0.3 s | 0 ms | 0 |
 
-Repeated mobile runs scored 95–98; the table records the last run. Raw reports:
+Repeated mobile runs scored 95–100; the table records the last run. The score varies with Lighthouse CPU scheduling on the ~11,000px page; the LCP, CLS and total-byte results are stable. Raw reports:
 `lighthouse/mobile.json`, `lighthouse/mobile.html`, `lighthouse/desktop.json`,
 `lighthouse/desktop.html` (not committed; regenerate with `npm run lighthouse`).
 
@@ -118,7 +118,7 @@ Rendered and inspected at 320, 375, 390, 768, 1024, 1440 and 1920 px:
 The visual check confirmed:
 
 - the palette, serif display, mono metadata and hairlines match the product;
-- the brand mark and the filled/ring/matched glyphs are the product's;
+- the brand mark and the filled/ring/matched glyphs are the product’s;
 - the hero reads as a product surface, not a generic SaaS hero;
 - the product screenshots are readable, especially the dedicated mobile crops;
 - no placeholder text, broken image, overflow or clipped control was found;

@@ -63,11 +63,11 @@ export const site = {
 
   seo: {
     defaultTitle:
-      "Context Network — The people you don't know you need to know",
+      "Context Network — The people you don’t know you need to know",
     titleTemplate: "%s — Context Network",
     ogImage: "/images/og.png",
     ogImageAlt:
-      "Context Network. The people you don't know you need to know. An invite-only network built around what you do.",
+      "Context Network. The people you don’t know you need to know. An invite-only network built around what you do.",
   },
 } as const;
 

@@ -10,7 +10,7 @@ test.describe("landing page", () => {
     await expect(page).toHaveTitle(/Context Network/);
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("h1")).toContainText(
-      "The people you don't know you need to know.",
+      "The people you don’t know you need to know.",
     );
 
     for (const id of [

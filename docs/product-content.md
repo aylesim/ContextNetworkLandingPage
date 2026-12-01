@@ -68,15 +68,15 @@ Use the glossary, not marketing synonyms:
 | Member | user, account (except in legal text) |
 | Organisation | company, studio, team (as a generic synonym) |
 
-"Member" is capitalised in the product's glossary. The public site uses
+"Member" is capitalised in the product’s glossary. The public site uses
 "people" and "you" for a general audience, and "Member" only where the product
 model is being explained.
 
 ## Copy decisions
 
 - **The hero headline** is the mockup's established headline: "The people you
-  don't know you need to know." It is specific, memorable and already part of
-  the product's voice. The brief's suggested "Discover what matters to your
+  don’t know you need to know." It is specific, memorable and already part of
+  the product’s voice. The brief's suggested "Discover what matters to your
   work" was not used because the existing line is stronger and belongs to the
   product.
 - **The status is explicit.** The hero says "In development", the Technology

@@ -1,7 +1,7 @@
 # Design system
 
 The website is a public surface of the existing Context Network product. It
-uses the product's approved tokens rather than a new marketing identity.
+uses the product’s approved tokens rather than a new marketing identity.
 
 ## Reference
 
@@ -101,7 +101,7 @@ There is no request to Google Fonts.
 - **Buttons**: 46px minimum height, 6px radius, 1px border. Primary dark
   (`--ink`), accent for the main conversion, ghost for secondary. On the pilot
   band, the primary is dark so it holds against `--accent-soft`. Ghost borders
-  use `--muted` rather than the product's `--line-strong`: the lighter line does
+  use `--muted` rather than the product’s `--line-strong`: the lighter line does
   not meet the 3:1 non-text contrast required to identify a control.
 - **Chips and badges**: 3px radius, mono labels. Internal = dark fill; external
   = outline. The same language appears in the product.
