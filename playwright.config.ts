@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const channel = process.env.PW_CHANNEL || (process.env.CI ? undefined : "chrome");
+
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
@@ -8,13 +10,13 @@ export default defineConfig({
   reporter: [["list"]],
   use: {
     baseURL: "http://localhost:4321",
-    channel: process.env.PW_CHANNEL || "chrome",
+    channel,
     trace: "retain-on-failure",
   },
   projects: [
     {
       name: "desktop",
-      use: { ...devices["Desktop Chrome"], channel: process.env.PW_CHANNEL || "chrome" },
+      use: { ...devices["Desktop Chrome"], channel },
     },
   ],
   webServer: {

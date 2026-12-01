@@ -179,6 +179,10 @@ deploy:
 5. Confirm HTTPS, the `www` redirect and the custom 404 before submitting the
    sitemap.
 
+`.github/workflows/verify.yml` runs the checks on every pull request and on
+`main`. Workers Builds should run `npm ci` and `npm run build`; the preview URL
+must keep `SITE_NOINDEX=true`.
+
 The domain is registered with Porkbun and email runs through Zoho Mail. At the
 time of writing the zone uses Porkbun nameservers, with Zoho MX and SPF records;
 DKIM and DMARC were not observed and must be confirmed with Zoho. Cloudflare

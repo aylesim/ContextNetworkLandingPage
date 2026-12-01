@@ -180,9 +180,9 @@ Observed on 1 December 2026:
 - [ ] Add a lightweight error/alert channel for the Worker.
 - [ ] Decide whether to keep the local QA screenshots in `screenshots/` out of
       the repository (they are currently ignored).
-- [ ] Add a small CI workflow that runs `npm ci`, `npm run check`, `npm test`
-      and `npm run build` on pull requests. Workers Builds can run the build;
-      the Playwright checks need Chrome.
+- [x] Add a small CI workflow that runs `npm ci`, `npm run check`, `npm run
+      build` and `npx playwright test` on pull requests
+      (`.github/workflows/verify.yml`). It installs Chromium for Playwright.
 - [ ] Run `npm audit` and plan the Astro/Node upgrade (see below).
 - [ ] Re-run Lighthouse on the deployed domain, not only locally.
 - [ ] Test with a screen reader (VoiceOver on macOS) end to end.
