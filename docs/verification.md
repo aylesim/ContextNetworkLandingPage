@@ -1,0 +1,151 @@
+# Verification
+
+Measured on 1 December 2026 on macOS, with a production build served locally.
+These are results for this build and machine, not guarantees for the deployed
+site.
+
+## Environment
+
+| Item | Value |
+| --- | --- |
+| Node.js | 22.21.1 |
+| npm | 10.9.4 |
+| Astro | 6.4.8 |
+| Playwright | 1.65.2, Google Chrome |
+| Lighthouse | 13.6.0, Chrome headless |
+| Build | `astro build`, static, 4 pages |
+| Preview | `astro preview` on `http://localhost:4321` |
+| Cloudflare routing check | `wrangler dev --local` on `http://localhost:8788` |
+
+## Commands
+
+```bash
+npm ci
+npm run check
+npm run build
+npm test
+npm run screenshots
+npm run lighthouse
+npx wrangler deploy --dry-run
+```
+
+## Results
+
+### Astro and TypeScript
+
+`npm run check`: **0 errors, 0 warnings**.
+
+### Production build
+
+`npm run build`: **4 static pages** (`/`, `/privacy`, `/imprint`, `/404`),
+sitemap generated, no build errors. Images are emitted as responsive WebP;
+fonts are copied from `public/fonts`.
+
+### Playwright
+
+**33 tests passed** across:
+
+- one H1, correct section ids, `lang`, meta description and canonical;
+- every in-page anchor resolves;
+- the survey links point at the real Google Form, open in a new tab and carry
+  `noopener noreferrer`;
+- every product image has descriptive alt text;
+- no console errors on the home page;
+- legal pages render, the draft notice is present and their contents links
+  resolve;
+- the unknown route returns HTTP 404 with the custom page;
+- robots, sitemap and the OG image are served;
+- the home page is indexable and the draft legal pages are `noindex`;
+- the CSP hash in `dist/_headers` matches the inline JSON-LD script;
+- axe (WCAG 2.0/2.1/2.2 A and AA tags): **0 violations** on `/`, `/privacy`,
+  `/imprint` and `/404`;
+- skip link focus and `#main` focus;
+- mobile menu opens, closes on Escape and returns focus;
+- no horizontal overflow at 320, 375, 390, 768, 1024, 1440 and 1920 px, on the
+  home page and the legal pages;
+- product images load at 390 and 1440 px;
+- the primary CTA is at least 44px tall on a phone.
+
+### Lighthouse
+
+| Run | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Mobile (390×844, 4× CPU) | **100** | **100** | **100** | **100** | 1.2 s | 1.2 s | 10 ms | 0 |
+| Desktop (1350×940, no throttling) | **100** | **100** | **100** | **100** | 0.3 s | 0.3 s | 0 ms | 0 |
+
+Repeated mobile runs scored 95–100; the table records the last run. The score varies with Lighthouse CPU scheduling on the ~11,000px page; the LCP, CLS and total-byte results are stable. Raw reports:
+`lighthouse/mobile.json`, `lighthouse/mobile.html`, `lighthouse/desktop.json`,
+`lighthouse/desktop.html` (not committed; regenerate with `npm run lighthouse`).
+
+The largest performance lever was removing `text-wrap: balance` from large
+headings, which cost main-thread time on the long page. The CSS is still static
+and the build has no hydration.
+
+### Cloudflare routing and headers
+
+Checked locally with `wrangler dev --local` against `dist/`:
+
+- `/` → 200;
+- `/privacy` → 200;
+- `/privacy/` → 307 to `/privacy`;
+- `/privacy.html` → 307 to `/privacy`;
+- `/index.html` → 307 to `/`;
+- an unknown route → 404 with the custom page and a 404 status;
+- CSP, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`,
+  `Permissions-Policy` and `Cross-Origin-Opener-Policy` present;
+- `Cache-Control: public, max-age=31536000, immutable` on `/fonts/*`;
+- the JSON-LD inline script is allowed by its SHA-256 hash, and the external
+  `nav.js` is allowed by `script-src 'self'`;
+- no CSP console errors, and the mobile menu still works.
+
+`npx wrangler deploy --dry-run` read 43 assets and validated the configuration.
+No deployment was performed: Wrangler is not authenticated in this environment.
+
+### Visual inspection
+
+Rendered and inspected at 320, 375, 390, 768, 1024, 1440 and 1920 px:
+
+- `screenshots/home-1440.png` (full page)
+- `screenshots/home-390.png` (full page)
+- `screenshots/home-1440-fold.png`
+- `screenshots/home-390-fold.png`
+- `screenshots/home-320-fold.png`
+- `screenshots/home-768-fold.png`
+- `screenshots/privacy-1440.png`, `screenshots/imprint-390.png`
+- `screenshots/404-1440.png`
+- section captures under `screenshots/qa-*`
+
+The visual check confirmed:
+
+- the palette, serif display, mono metadata and hairlines match the product;
+- the brand mark and the filled/ring/matched glyphs are the product’s;
+- the hero reads as a product surface, not a generic SaaS hero;
+- the product screenshots are readable, especially the dedicated mobile crops;
+- no placeholder text, broken image, overflow or clipped control was found;
+- the legal pages are readable, and the draft notice is obvious;
+- the 404 page is on-brand and useful.
+
+## Not verified
+
+- Production deployment, custom domain, TLS and DNS.
+- The live Google Form's owner account, DPA, storage location and retention.
+  The form itself was checked on 1 December 2026: it returns 200, says "about 9
+  minutes", has a closed-pilot question with Yes / Maybe / No, a pilot follow-up
+  section and an optional email field.
+- Legal review of the privacy policy and imprint.
+- Real mailboxes, because none are confirmed.
+- A real-device test (iOS Safari, Android Chrome) and a manual screen-reader
+  pass. Automated axe and keyboard checks are not a substitute.
+- Lighthouse against the deployed Cloudflare URL. Local results can differ.
+- Cross-browser rendering in Firefox and Safari.
+
+## Residual risk
+
+`npm audit` reports one critical advisory in Astro 6.4.8 itself. Overrides pin
+`esbuild` 0.28.2, `sharp` 0.35.6 and `ws` 8.23.1, which removed the other five
+advisories (1 low, 4 high) from the tree. The remaining Astro advisory concerns
+features this site does not use: SSR, dynamic spread attributes, hydrated
+islands, view transitions, MDX and the AVIF image endpoint. The deployed output
+is static HTML, CSS, WebP and two local scripts. Upgrading to Astro 7.4.14
+requires Node 22.23.4 or newer; the upgrade is recorded in the production
+checklist.

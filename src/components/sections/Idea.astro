@@ -1,0 +1,171 @@
+---
+---
+<section class="section section--surface" id="idea" aria-labelledby="idea-title">
+  <div class="container">
+    <div class="idea-grid">
+      <div class="idea-copy">
+        <p class="eyebrow">02 · The idea</p>
+        <h2 class="section-title" id="idea-title">
+          Relevance starts with context, not keywords.
+        </h2>
+        <p class="lead idea-lead">
+          A Context is a readable, editable understanding of your work: what you
+          do, what you have built, what you are curious about and where you are
+          heading. It is not a profile and not a CV.
+        </p>
+        <p class="body idea-body">
+          The agent is designed to look for relationships across your
+          experience, projects, interests and skills. It connects them to
+          people, organisations, events and opportunities, and explains the
+          connection in language you can check.
+        </p>
+      </div>
+
+      <div class="terms-wrap">
+        <p class="terms-label">Terms as used in the product</p>
+        <dl class="terms">
+          <div>
+            <dt>Context</dt>
+            <dd>
+              The agent’s current, editable understanding of what you do, care
+              about and where you are heading. It is not a profile.
+            </dd>
+          </div>
+          <div>
+            <dt>Discovery</dt>
+            <dd>
+              A person, organisation, project or opportunity surfaced with the
+              reason it is relevant and the source it came from.
+            </dd>
+          </div>
+          <div>
+            <dt>Introduction</dt>
+            <dd>
+              A conversation that opens only after both people agree. A pending
+              request is not a connection.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="idea-points">
+      <article>
+        <h3>Internal and external, in one view</h3>
+        <p>
+          The Internal Network holds people, organisations, projects and posts
+          with a profile here. External Discovery is designed to read public
+          pages on the web. A reliable match by official domain can turn a web
+          result into an internal connection.
+        </p>
+      </article>
+      <article>
+        <h3>The design gives every Discovery a reason</h3>
+        <p>
+          Each card is designed to show what it was drawn from and where it came
+          from. You can judge the suggestion instead of trusting a score.
+        </p>
+      </article>
+      <article>
+        <h3>The agent proposes. You decide.</h3>
+        <p>
+          Context is private. Nothing is shared with another account without an
+          explicit act. A connection exists only when both people accept.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .idea-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(40px, 6vw, 88px);
+    align-items: start;
+  }
+
+  .idea-copy .section-title {
+    max-width: 15ch;
+  }
+
+  .idea-lead {
+    margin-top: var(--s5);
+    max-width: 48ch;
+  }
+
+  .idea-body {
+    margin-top: var(--s4);
+    max-width: 50ch;
+  }
+
+  .terms-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .terms {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r);
+    background: var(--surface);
+  }
+
+  .terms > div {
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .terms > div:last-child {
+    border-bottom: 0;
+  }
+
+  .terms dt {
+    font-family: var(--font-display);
+    font-size: clamp(23px, 1.1vw + 18px, 27px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .terms dd {
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .idea-points {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s6);
+    margin-top: clamp(48px, 6vw, 72px);
+    padding-top: var(--s5);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .idea-points h3 {
+    font-size: 19px;
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .idea-points p {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 900px) {
+    .idea-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .idea-points {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s5);
+    }
+  }
+</style>

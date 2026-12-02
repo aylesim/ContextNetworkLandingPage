@@ -1,0 +1,44 @@
+{
+  "name": "contextnetwork-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The official website of Context Network, an invite-only network built around what people do.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "verify": "npm run check && npm test",
+    "test": "playwright test",
+    "test:a11y": "playwright test tests/a11y.spec.ts",
+    "test:visual": "playwright test tests/visual.spec.ts",
+    "screenshots": "node scripts/capture-screenshots.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "deploy": "npm run build && wrangler deploy",
+    "deploy:preview": "SITE_NOINDEX=true npm run build && wrangler deploy --name contextnetwork-website-preview",
+    "images": "node scripts/generate-social.mjs",
+    "test:routes": "playwright test tests/routes.spec.ts"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^6.4.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "^1.65.2",
+    "lighthouse": "^13.0.1",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.170.0"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "overrides": {
+    "esbuild": "0.28.2",
+    "sharp": "$sharp",
+    "ws": "8.23.1"
+  }
+}

@@ -1,0 +1,176 @@
+---
+import { site } from "../../config/site";
+---
+<section class="pilot" id="pilot" aria-labelledby="pilot-title">
+  <div class="container pilot-grid">
+    <div class="pilot-copy">
+      <p class="eyebrow">08 · Closed pilot</p>
+      <h2 class="section-title pilot-title" id="pilot-title">
+        Help shape Context Network.
+      </h2>
+      <p class="lead pilot-lead">
+        We are developing Context Network with the people it is designed for.
+        Our research survey takes about nine minutes. It asks how you find
+        people, studios and opportunities today, and what you would want from a
+        network built around context. At the end you can register your interest
+        in the closed pilot.
+      </p>
+
+      <div class="btn-row pilot-actions">
+        <a
+          class="btn"
+          href={site.survey.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Take the survey
+          <span aria-hidden="true">↗</span>
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+        <a class="btn btn-ghost" href="#how-it-works">Read how it works</a>
+      </div>
+
+      <p class="pilot-note">
+        The survey opens in {site.survey.provider} in a new tab. Taking it does
+        not guarantee a place in the pilot. We will invite a small number of
+        people as the product is ready.
+      </p>
+      <p class="pilot-note">
+        Survey responses are handled as described in our
+        <a class="link" href="/privacy#survey">privacy policy</a>.
+      </p>
+    </div>
+
+    <div class="next">
+      <p class="next-label">What happens next</p>
+      <ol>
+        <li>
+          <span class="next-number">01</span>
+          <div>
+            <h3>Take the survey</h3>
+            <p>
+              About nine minutes, in your own words. No account is created by
+              taking part.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="next-number">02</span>
+          <div>
+            <h3>We read every response</h3>
+            <p>
+              The survey is how we test the product’s assumptions, not a
+              marketing list.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="next-number">03</span>
+          <div>
+            <h3>We contact you if there is a place</h3>
+            <p>
+              The pilot is small and invite-only. Completing the survey does not
+              guarantee admission.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pilot {
+    background: var(--accent-soft);
+    border-top: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+    padding-block: clamp(64px, 8vw, 112px);
+  }
+
+  .pilot-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(40px, 6vw, 80px);
+    align-items: start;
+  }
+
+  .pilot-title {
+    font-size: clamp(36px, 4vw, 60px);
+    max-width: 16ch;
+  }
+
+  .pilot-lead {
+    margin-top: var(--s5);
+    max-width: 52ch;
+    color: var(--ink-2);
+  }
+
+  .pilot-actions {
+    margin-top: var(--s6);
+  }
+
+  .pilot-note {
+    margin-top: var(--s3);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 56ch;
+  }
+
+  .pilot-note + .pilot-note {
+    margin-top: var(--s2);
+  }
+
+  .next {
+    border-top: 1px solid var(--ink);
+  }
+
+  .next-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    padding: 10px 0;
+  }
+
+  .next li {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: var(--s3);
+    padding: var(--s4) 0;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+
+  .next-number {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    padding-top: 2px;
+  }
+
+  .next h3 {
+    font-size: 17px;
+    line-height: 1.35;
+    font-weight: 600;
+  }
+
+  .next p {
+    margin-top: 5px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 860px) {
+    .pilot-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .pilot-actions .btn {
+      flex: 1 1 100%;
+    }
+  }
+</style>

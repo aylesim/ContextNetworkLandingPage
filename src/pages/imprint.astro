@@ -1,0 +1,104 @@
+---
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { site } from "../config/site";
+
+const toc = [
+  { href: "#provider", label: "Provider" },
+  { href: "#contact", label: "Contact" },
+  { href: "#responsible", label: "Responsible for content" },
+  { href: "#register", label: "Register and VAT" },
+  { href: "#dispute", label: "Dispute resolution" },
+  { href: "#liability", label: "Liability" },
+  { href: "#copyright", label: "Copyright" },
+];
+---
+<LegalLayout
+  title="Imprint"
+  description="Provider identification and contact information for the Context Network website."
+  toc={toc}
+>
+  <p>
+    This page provides the provider identification required by § 5 DDG for this
+    website. It is a draft: the operating legal entity, registered address and
+    representative have not yet been confirmed. The notice at the top of this page must be
+    removed only when those details are complete and reviewed.
+  </p>
+
+  <h2 id="provider">Provider</h2>
+  <p>
+    <strong>{site.legal.operatorName}</strong><br />
+    {site.legal.operatorDescription}<br />
+    {site.legal.city}, {site.legal.country}
+  </p>
+  <p>
+    Context Network is a working name. The project is developed by
+    Alessandro Miracapillo and Eduardo Pesole. The legal entity that will
+    operate this website, its registered address and its representative are not
+    yet confirmed.
+  </p>
+
+  <h2 id="contact">Contact</h2>
+  <p>
+    A contact email address will be published here before the website is
+    published. Until then, the
+    <a
+      href={site.survey.url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      research survey
+      <span aria-hidden="true">↗</span>
+      <span class="sr-only">(opens in a new tab)</span>
+    </a>
+    is the only public route to the team.
+  </p>
+
+  <h2 id="responsible">Responsible for content</h2>
+  <p>
+    Responsible for the content of this website under § 18(2) MStV: the
+    operator named above. The name and address of the responsible person will be
+    completed before publication.
+  </p>
+
+  <h2 id="register">Register and VAT</h2>
+  <p>
+    No commercial register entry, register court or VAT identification number is
+    published because the operating entity has not been confirmed. If a
+    registration or VAT number exists at publication, it will be added here.
+  </p>
+
+  <h2 id="dispute">Dispute resolution</h2>
+  <p>
+    We are not obliged and do not intend to participate in dispute resolution
+    proceedings before a consumer arbitration board. This statement will be
+    reviewed against the applicable rules before publication.
+  </p>
+
+  <h2 id="liability">Liability for content and links</h2>
+  <p>
+    We are responsible for our own content on this website under general law. We
+    are not obliged to monitor transmitted or stored information from third
+    parties, or to investigate circumstances that indicate illegal activity.
+    Obligations to remove or block the use of information under general law
+    remain unaffected.
+  </p>
+  <p>
+    This website links to external websites, including the research survey
+    hosted by Google. We have no influence over their content or their data
+    practices. Responsibility for linked content lies with the respective
+    operator. At the time of linking, no unlawful content was apparent. If we
+    become aware of unlawful content, we will remove the link.
+  </p>
+
+  <h2 id="copyright">Copyright</h2>
+  <p>
+    The text, design and code of this website are protected by copyright. The
+    Context Network name and mark belong to the project. Reproduction or use
+    beyond the limits of copyright law requires written permission, unless the
+    material is offered under a separate licence.
+  </p>
+  <p>
+    Product screenshots on this website show the development mockup with
+    synthetic data. Every person and organisation in them is fictional.
+  </p>
+</LegalLayout>

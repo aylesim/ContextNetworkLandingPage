@@ -1,0 +1,134 @@
+---
+import DiscoveryPreview from "./DiscoveryPreview.astro";
+import Glyph from "../ui/Glyph.astro";
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">A network built around what you do</p>
+      <h1 class="display hero-title" id="hero-title">
+        The people you don’t know you need to know.
+      </h1>
+      <p class="lead hero-lead">
+        Context Network is an invite-only network being built in Berlin. It
+        starts from what you actually do, from projects and posts to the
+        interests you are developing. An AI agent is designed to read that
+        context and surface people, projects and opportunities you would not
+        have known to search for.
+      </p>
+      <div class="btn-row hero-actions">
+        <a class="btn btn-accent" href="#pilot">Help shape the pilot</a>
+        <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
+      </div>
+      <p class="hero-status">
+        <span class="status-mark" aria-hidden="true"></span>
+        <span>
+          Closed pilot · In development · Berlin.<br />
+          Registration stays closed while we build the core product.
+        </span>
+      </p>
+    </div>
+
+    <div class="hero-visual">
+      <DiscoveryPreview />
+      <ul class="legend" aria-label="How to read the interface">
+        <li><Glyph type="internal" size={14} /> On this network</li>
+        <li><Glyph type="external" size={14} /> Found on the web</li>
+        <li><Glyph type="matched" size={14} /> Matched by official domain</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(48px, 7vw, 96px) clamp(56px, 7vw, 96px);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: clamp(36px, 5vw, 72px);
+    align-items: center;
+  }
+
+  .hero-title {
+    max-width: 12ch;
+    margin-top: var(--s4);
+  }
+
+  .hero-lead {
+    margin-top: clamp(24px, 3vw, 32px);
+    max-width: 54ch;
+  }
+
+  .hero-actions {
+    margin-top: var(--s6);
+  }
+
+  .hero-status {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: var(--s5);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .status-mark {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    margin-top: 6px;
+    border-radius: 50%;
+    border: 1px solid var(--muted);
+    background: var(--bg);
+  }
+
+  .hero-visual {
+    min-width: 0;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-title {
+      max-width: 16ch;
+    }
+
+    .hero-visual {
+      margin-top: var(--s6);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .hero {
+      padding-top: var(--s6);
+    }
+
+    .hero-actions .btn {
+      flex: 1 1 100%;
+    }
+  }
+</style>
