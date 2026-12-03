@@ -15,7 +15,7 @@ site.
 | Lighthouse | 13.6.0, Chrome headless |
 | Build | `astro build`, static, 4 pages |
 | Preview | `astro preview` on `http://localhost:4321` |
-| Cloudflare routing check | `wrangler dev --local` on `http://localhost:8788` |
+| Host | Vercel, `contextnetworklandingpage.vercel.app` |
 
 ## Commands
 
@@ -26,7 +26,6 @@ npm run build
 npm test
 npm run screenshots
 npm run lighthouse
-npx wrangler deploy --dry-run
 ```
 
 ## Results
@@ -56,7 +55,7 @@ fonts are copied from `public/fonts`.
 - the unknown route returns HTTP 404 with the custom page;
 - robots, sitemap and the OG image are served;
 - the home page is indexable and the draft legal pages are `noindex`;
-- the CSP hash in `dist/_headers` matches the inline JSON-LD script;
+- the CSP hash in `vercel.json` matches the inline JSON-LD script;
 - axe (WCAG 2.0/2.1/2.2 A and AA tags): **0 violations** on `/`, `/privacy`,
   `/imprint` and `/404`;
 - skip link focus and `#main` focus;
@@ -81,25 +80,12 @@ The largest performance lever was removing `text-wrap: balance` from large
 headings, which cost main-thread time on the long page. The CSS is still static
 and the build has no hydration.
 
-### Cloudflare routing and headers
+### Host routing and headers
 
-Checked locally with `wrangler dev --local` against `dist/`:
-
-- `/` → 200;
-- `/privacy` → 200;
-- `/privacy/` → 307 to `/privacy`;
-- `/privacy.html` → 307 to `/privacy`;
-- `/index.html` → 307 to `/`;
-- an unknown route → 404 with the custom page and a 404 status;
-- CSP, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`,
-  `Permissions-Policy` and `Cross-Origin-Opener-Policy` present;
-- `Cache-Control: public, max-age=31536000, immutable` on `/fonts/*`;
-- the JSON-LD inline script is allowed by its SHA-256 hash, and the external
-  `nav.js` is allowed by `script-src 'self'`;
-- no CSP console errors, and the mobile menu still works.
-
-`npx wrangler deploy --dry-run` read 43 assets and validated the configuration.
-No deployment was performed: Wrangler is not authenticated in this environment.
+The Cloudflare check (`wrangler dev --local`, `wrangler deploy --dry-run`) is no
+longer relevant: the Cloudflare configuration was removed on 3 December 2026
+when Vercel became the host. The routing and header behaviour to verify on Vercel
+is listed under “Vercel deployment” below.
 
 ### Visual inspection
 
@@ -127,7 +113,8 @@ The visual check confirmed:
 
 ### Vercel deployment
 
-Observed on 3 December 2026 against `https://contextnetworklandingpage.vercel.app`:
+Observed on 3 December 2026 against `https://contextnetworklandingpage.vercel.app`,
+before the headers moved into `vercel.json`:
 
 - `/` → 200, `index, follow`, canonical `https://contextnet.work/`;
 - `/privacy` → **404**, `/imprint` → **404**; the footer links to both;
@@ -135,15 +122,24 @@ Observed on 3 December 2026 against `https://contextnetworklandingpage.vercel.ap
 - `/privacy/` → 404 (no redirect to `/privacy`);
 - an unknown route → 404 with the custom page;
 - `/sitemap-index.xml`, `/robots.txt`, `/site.webmanifest` → 200;
-- no CSP or security headers: `public/_headers` is Cloudflare syntax and Vercel
-  ignores it;
+- no CSP or security headers, because `public/_headers` was Cloudflare syntax
+  and Vercel ignores it;
 - the legal pages are `noindex, nofollow` with the draft notice, as intended
   while `site.legal.draft` is true.
 
-`vercel.json` with `cleanUrls: true` was added to fix the 404s. It is not
-deployed yet: the Vercel CLI is not authenticated in this environment. Confirm
-after the next deployment that `/privacy` and `/imprint` return 200 and that the
-extension-bearing URLs redirect.
+`vercel.json` now sets `cleanUrls: true` and carries the security headers and
+the CSP, and `public/_headers` has been removed. These changes are **not
+deployed yet**: the Vercel CLI is not authenticated in this environment. After
+the next deployment, confirm that `/privacy` and `/imprint` return 200, that the
+`.html` URLs redirect, and that the headers below are served.
+
+Expected once deployed:
+
+- `Content-Security-Policy` with the JSON-LD SHA-256 hash, no console errors;
+- `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`,
+  `Permissions-Policy`, `Cross-Origin-Opener-Policy`;
+- `Cache-Control: public, max-age=31536000, immutable` on `/_astro/*` and
+  `/fonts/*`.
 
 ## Not verified
 
@@ -159,7 +155,7 @@ extension-bearing URLs redirect.
   provider. The address is entered in `site.contact`; delivery is untested.
 - A real-device test (iOS Safari, Android Chrome) and a manual screen-reader
   pass. Automated axe and keyboard checks are not a substitute.
-- Lighthouse against the deployed Cloudflare URL. Local results can differ.
+- Lighthouse against the deployed Vercel URL. Local results can differ.
 - Cross-browser rendering in Firefox and Safari.
 
 ## Residual risk

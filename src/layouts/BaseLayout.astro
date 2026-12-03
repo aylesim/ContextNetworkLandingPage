@@ -27,7 +27,7 @@ const imageUrl = new URL(image, site.url).href;
 const isNoindex = noindex || process.env.SITE_NOINDEX === "true";
 
 // Static on purpose: the same JSON-LD on every page can be allowed by a
-// single CSP hash in public/_headers. Page facts live in the title and meta
+// single CSP hash in vercel.json. Page facts live in the title and meta
 // tags, not in a second, page-specific JSON object.
 const structuredData =
   '{"@context":"https://schema.org","@type":"WebSite","name":"Context Network","url":"https://contextnet.work/","description":"Context Network is an invite-only network being built in Berlin, around what people actually do.","inLanguage":"en"}';

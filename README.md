@@ -20,7 +20,7 @@ application monorepo, does not import it at build time, and deploys on its own.
 | Framework | Astro 6.4.8, static output |
 | Language | TypeScript, strict |
 | Styling | The product’s plain-CSS tokens, scoped Astro styles |
-| Hosting | Cloudflare Workers Static Assets |
+| Hosting | Vercel |
 | Images | Astro's Sharp pipeline, WebP, responsive `srcset` |
 | Fonts | Newsreader, Schibsted Grotesk, IBM Plex Mono, self-hosted Latin WOFF2 |
 | JavaScript | One small progressive-enhancement script for the mobile menu |
@@ -78,7 +78,6 @@ public/
   favicon.svg
   robots.txt
   site.webmanifest
-  _headers           Cloudflare security and cache headers
 src/
   assets/product/    screenshot sources for Astro's image pipeline
   components/
@@ -116,8 +115,7 @@ duplicate an email, domain or survey URL in markup.
 | Section copy and navigation data | `src/content/landing.ts`, `src/config/site.ts` |
 | Colour, type, spacing, radii | `src/styles/tokens.css` |
 | Shared primitives | `src/styles/global.css` |
-| Security headers and CSP | `public/_headers` |
-| Cloudflare Worker config | `wrangler.jsonc` |
+| Security headers and CSP | `vercel.json` |
 
 ### Content updates
 
@@ -153,55 +151,40 @@ the site.
 
 ## Deployment
 
-The site is a static Astro build. The intended production host is Cloudflare
-Workers Static Assets; a public build is currently also served from Vercel at
-`contextnetworklandingpage.vercel.app`. There is no Worker script, no database,
-no authentication and no server runtime.
+The site is a static Astro build served by **Vercel** at
+`contextnetworklandingpage.vercel.app`. There is no server runtime, no database
+and no authentication.
 
-`astro.config.mjs` builds with `build.format: "file"`, so the pages exist on disk
-as `imprint.html` and `privacy.html`. Cloudflare Workers Static Assets resolves
-`/imprint` to that file. Vercel does not: without configuration, `/imprint`
-returns 404 while `/imprint.html` works, which breaks the footer links.
-`vercel.json` therefore sets `cleanUrls: true`. If the site moves host, check
-that clean URLs still resolve before publishing.
+Configuration lives in [`vercel.json`](vercel.json):
 
-`public/_headers` is Cloudflare syntax. Vercel ignores it, so a Vercel
-deployment serves the pages **without** the CSP and the other security headers
-unless they are added to `vercel.json` as well.
+- `cleanUrls: true`, because `astro.config.mjs` builds with
+  `build.format: "file"` and Vercel does not resolve `/privacy` to
+  `privacy.html` on its own. Without it the footer links to `/privacy` and
+  `/imprint` return 404;
+- the security headers and the Content-Security-Policy, including the SHA-256
+  hash of the inline JSON-LD script;
+- long-lived immutable caching for `/_astro/*` and `/fonts/*`.
 
-```bash
-npm ci
-npm run verify
-npx wrangler deploy --dry-run   # validates the config and asset set
-npx wrangler deploy             # requires an authenticated Cloudflare account
-```
+The CSP hash is tied to the JSON-LD in `src/layouts/BaseLayout.astro`. If that
+string changes, `tests/routes.spec.ts` fails and the hash in `vercel.json` must
+be updated. Header changes only take effect on the next deployment, not in
+`astro dev` or `astro preview`.
 
-The Worker name is `contextnetwork-website` (`wrangler.jsonc`). After the first
-deploy:
-
-1. Add `contextnet.work` as a custom domain on the Worker.
-2. Keep the existing DNS records for Zoho Mail. Do **not** change nameservers,
-   delete MX/SPF/DKIM/DMARC records, or point the root at a new host before the
-   mail records have been exported and checked.
-3. Enable Workers Builds from the GitHub repository, with `npm ci` as the install
-   command and `npm run build` as the build command. Deploy `main` to production
-   and pull requests to preview URLs.
-4. Preview builds should use `SITE_NOINDEX=true` (see `.env.example`) and are
-   `noindex` through both the meta tag and the `workers.dev` `X-Robots-Tag`
-   rule in `public/_headers`.
-5. Confirm HTTPS, the `www` redirect and the custom 404 before submitting the
-   sitemap.
+Deployment is driven by Vercel from the GitHub repository: `main` deploys to
+production, pull requests get preview URLs. Build command `npm run build`,
+output directory `dist`.
 
 `.github/workflows/verify.yml` runs the checks on every pull request and on
-`main`. Workers Builds should run `npm ci` and `npm run build`; the preview URL
-must keep `SITE_NOINDEX=true`.
+`main`. Preview deployments are indexable unless `SITE_NOINDEX=true` is set in
+the Vercel project's preview environment variables.
 
 The domain is registered with Porkbun and email runs through Zoho Mail. At the
 time of writing the zone uses Porkbun nameservers, with Zoho MX and SPF records;
-DKIM and DMARC were not observed and must be confirmed with Zoho. Cloudflare
-custom domains require the zone on Cloudflare, so moving it means recreating
-every mail record first. This repository does not contain credentials and does
-not modify DNS.
+DKIM and DMARC were not observed and must be confirmed with Zoho. Pointing
+`contextnet.work` at Vercel means adding the domain in the Vercel project and
+replacing only the web host records. Do not touch MX, SPF, DKIM or DMARC, and do
+not change nameservers before the mail records are exported and checked. This
+repository does not contain credentials and does not modify DNS.
 
 ## Verification
 

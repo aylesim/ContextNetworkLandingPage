@@ -93,6 +93,6 @@ test("the CSP allows the JSON-LD inline script", async ({ page }) => {
   expect(jsonLd.length).toBeGreaterThan(20);
 
   const hash = createHash("sha256").update(jsonLd).digest("base64");
-  const headers = readFileSync("dist/_headers", "utf8");
+  const headers = readFileSync("vercel.json", "utf8");
   expect(headers).toContain(`sha256-${hash}`);
 });

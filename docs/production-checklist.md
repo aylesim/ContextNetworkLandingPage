@@ -67,9 +67,9 @@ not infer an entity from the project name or the brand.
 - [ ] Confirm the legal bases in the privacy table.
 - [ ] Confirm the hosting, survey and email processing descriptions.
 - [ ] Confirm the retention periods now stated: 24 months for survey responses,
-      12 months after a conversation ends for messages, Cloudflare's own
+      12 months after a conversation ends for messages, Vercel's own
       configuration for request logs. These are commitments, not placeholders.
-- [ ] Confirm the transfer position for Cloudflare and Google (Data Privacy
+- [ ] Confirm the transfer position for Vercel and Google (Data Privacy
       Framework certification where it applies, standard contractual clauses
       otherwise) and the safeguards actually in place.
 - [ ] Confirm the dispute-resolution statement and the §18(2) MStV line.
@@ -99,18 +99,27 @@ If the survey changes, update the copy, the privacy policy and
 
 ### 5. Hosting and data processing
 
-The intended host is Cloudflare Workers Static Assets. The site is not deployed.
+The host is **Vercel**. The site is deployed from the GitHub repository at
+`contextnetworklandingpage.vercel.app`; the production domain `contextnet.work`
+is not attached yet.
 
-- [ ] Confirm the Cloudflare account, the Worker name and the custom domain.
-- [ ] Confirm the Cloudflare entity, DPA, subprocessors, regions and log
-      retention for the account actually used.
-- [ ] Confirm whether Cloudflare Web Analytics is enabled. It is **not** in this
-      build. If it is added, update the privacy policy and the consent analysis
-      before enabling it.
+- [x] Chosen production host: Vercel. The Cloudflare Workers configuration was
+      removed on 3 December 2026 (`wrangler.jsonc`, `public/_headers`, the
+      `wrangler` dependency and the `deploy` scripts).
+- [ ] Confirm the Vercel project owner, plan and team, and the custom domain.
+- [ ] Confirm the Vercel entity, DPA, subprocessors, function regions and log
+      retention for the account actually used. The site is static; no functions
+      are deployed.
+- [ ] Confirm whether Vercel Web Analytics or Speed Insights is enabled. Neither
+      is in this build. If one is added, update the privacy policy and the
+      consent analysis before enabling it.
 - [ ] Confirm that no other analytics, cookie, pixel or third-party script is
       added.
 - [ ] Confirm Zoho Mail's DPA, its EU hosting region and its retention, now that
       the provider is named in the privacy policy.
+- [ ] Confirm that the security headers and CSP in `vercel.json` are actually
+      served on the production domain, and that `cleanUrls` resolves `/privacy`
+      and `/imprint`.
 
 ### 6. Domain, DNS and email
 
@@ -124,16 +133,15 @@ Observed on 1 December 2026:
 - the `_dmarc` and `zoho._domainkey` names resolve through a wildcard CNAME to
   `pixie.porkbun.com`, so DKIM and DMARC were **not observed** and must be
   confirmed with Zoho;
-- Cloudflare custom domains require the zone to be on Cloudflare. Moving the
-  nameservers would require recreating MX, SPF, DKIM and DMARC in Cloudflare
-  first. This repository does not change nameservers.
+- Cloudflare custom domains are no longer relevant: the site is on Vercel, which
+  can take the domain through a CNAME or an A record without moving the zone.
+  Do not change nameservers.
 
 - [ ] Export the current DNS zone before changing anything.
 - [ ] Preserve MX and SPF; confirm and create DKIM and DMARC with Zoho if they
       are genuinely missing.
-- [ ] Do not change nameservers without a written rollback plan, and do not move
-      the zone to Cloudflare until every mail record exists in the new zone.
-- [ ] Point only the website host records at Cloudflare; leave mail records
+- [ ] Do not change nameservers without a written rollback plan.
+- [ ] Point only the website host records at Vercel; leave mail records
       untouched.
 - [ ] Verify `contextnet.work` and `www.contextnet.work` resolve and redirect
       consistently.
@@ -143,17 +151,18 @@ Observed on 1 December 2026:
 
 ### 7. Deployment and indexability
 
-- [ ] Authenticate Wrangler (`wrangler login`) or configure a CI token.
+- [x] Chosen host: Vercel.
 - [ ] Run `npm run verify` on the commit to deploy.
-- [ ] Run `npx wrangler deploy --dry-run`.
+- [ ] Confirm the Vercel project builds with `npm run build` and serves `dist/`.
 - [ ] Deploy a preview first. Confirm:
       - `/`, `/privacy`, `/imprint` return 200;
       - an unknown route returns the custom 404 with a 404 status;
       - `/privacy/` and `/privacy.html` redirect to `/privacy`;
-      - the security headers and CSP are present;
+      - the security headers and CSP from `vercel.json` are present;
       - the survey link opens the real form;
       - no console errors.
-- [ ] Confirm preview URLs are `noindex` (meta tag and `X-Robots-Tag`).
+- [ ] Confirm preview URLs are `noindex` through `SITE_NOINDEX=true` in the
+      preview environment, if previews are shared.
 - [ ] Deploy production.
 - [ ] Confirm the production page is `index, follow` and the legal pages are
       indexable once the draft flag is false.

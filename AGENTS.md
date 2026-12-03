@@ -22,7 +22,7 @@ requests, notifications and messaging are built.
 | Framework | Astro, static output |
 | Language | TypeScript, strict |
 | Styling | The product’s plain-CSS tokens and scoped Astro styles |
-| Hosting | Cloudflare Workers Static Assets |
+| Hosting | Vercel |
 
 ```bash
 npm run dev          # local development

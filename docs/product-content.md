@@ -29,7 +29,7 @@ state inspected on 1 December 2026.
 | The survey is hosted by Google Forms and opens in a new tab. | `src/config/site.ts` survey URL; the links use `target="_blank"` | True. |
 | The project is developed by Alessandro Miracapillo (product and engineering) and Eduardo Pesole (operations). | `docs/PROJECT_OVERVIEW.md` §Team | True as recorded in the product repository. |
 | "The mark: a web result, a link, and a member." | `docs/PROJECT_OVERVIEW.md` visual direction; `mockup/src/components/Art.tsx` | True to the established brand motif. |
-| The website is served by Cloudflare Workers Static Assets. | `wrangler.jsonc`; Cloudflare's static assets guide | The deployment target. Production deployment is not done. |
+| The website is served by Vercel. | `vercel.json`; the Vercel project linked to the GitHub repository | The production host, chosen on 3 December 2026. `contextnet.work` is not attached yet. |
 
 ## Deliberately absent
 

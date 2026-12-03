@@ -15,8 +15,6 @@
     "test:visual": "playwright test tests/visual.spec.ts",
     "screenshots": "node scripts/capture-screenshots.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
-    "deploy": "npm run build && wrangler deploy",
-    "deploy:preview": "SITE_NOINDEX=true npm run build && wrangler deploy --name contextnetwork-website-preview",
     "images": "node scripts/generate-social.mjs",
     "test:routes": "playwright test tests/routes.spec.ts"
   },
@@ -30,8 +28,7 @@
     "@playwright/test": "^1.65.2",
     "lighthouse": "^13.0.1",
     "sharp": "^0.35.6",
-    "typescript": "^5.9.3",
-    "wrangler": "^4.170.0"
+    "typescript": "^5.9.3"
   },
   "engines": {
     "node": ">=22.12"
