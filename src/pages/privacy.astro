@@ -31,16 +31,16 @@ const toc = [
 
   <h2 id="who">Who we are</h2>
   <p>
-    Context Network is an independent software project in development in Berlin,
-    Germany. The legal entity operating this website, its registered address and
-    its representative have not yet been confirmed. Those details will appear
-    here and in the <a href="/imprint">imprint</a> before the website is
-    published.
+    Context Network is a private project in early development, run from Berlin,
+    Germany by Alessandro Miracapillo and Eduardo Pesole. They are the
+    controllers for the processing described here. You can reach them at
+    <a href={`mailto:${site.contact.privacyEmail}`}>{site.contact.privacyEmail}</a>.
+    The provider details are in the <a href="/imprint">imprint</a>.
   </p>
   <p>
-    We have not appointed a data protection officer. A dedicated privacy contact
-    will be published here before publication. Until then, this page is a draft
-    and must not be relied on as the final notice.
+    We have not appointed a data protection officer, because the processing
+    described here does not meet the threshold in Art. 37 GDPR. Requests about
+    your data go to the same address.
   </p>
   <p>
     You can complain to the supervisory authority competent for our
@@ -109,8 +109,8 @@ const toc = [
     not sell personal data.
   </p>
   <p>
-    The website does not currently publish an email address. When one is added,
-    this section will name the provider that handles it before publication.
+    Messages sent to the published address are handled by Zoho Mail, as
+    described under “Who else sees it”.
   </p>
 
   <h2 id="survey">The research survey</h2>
@@ -182,9 +182,18 @@ const toc = [
       described above.
     </li>
     <li>
-      <strong>An email provider</strong> will process messages if you write to
-      the address published in the imprint. The provider will be named here
-      before publication.
+      <strong>Zoho</strong> hosts the mailbox on this domain through Zoho Mail
+      and processes messages you send to the published address. Its
+      <a
+        href="https://www.zoho.com/privacy.html"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        privacy policy
+        <span aria-hidden="true">↗</span>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+      applies to its own processing.
     </li>
   </ul>
   <p>
@@ -195,10 +204,10 @@ const toc = [
   <h2 id="transfers">Transfers outside the EU</h2>
   <p>
     Cloudflare and Google are international providers and may process data
-    outside the European Economic Area. Where a transfer requires safeguards,
-    we rely on the mechanisms offered by the provider and confirmed for our
-    account. The specific contractual references are being confirmed before
-    publication.
+    outside the European Economic Area. Where a transfer requires safeguards, we
+    rely on the provider’s certification under the EU–US Data Privacy Framework
+    where it applies, and otherwise on the standard contractual clauses that the
+    provider offers. Zoho Mail for this domain is hosted in the European Union.
   </p>
   <p>
     The website itself is served from Cloudflare’s network. We do not operate a
@@ -209,18 +218,18 @@ const toc = [
   <ul>
     <li>
       <strong>Technical request data</strong> is retained by Cloudflare
-      according to the configuration of our account. We do not keep a separate
-      copy. The retention period is being confirmed before publication.
+      according to the configuration of our account. We keep no separate copy
+      and do not use it to build profiles.
     </li>
     <li>
       <strong>Survey responses</strong> are kept for the research and pilot
-      recruitment, and deleted when they are no longer needed. A specific
-      retention period is being confirmed before publication.
+      recruitment described above, and deleted no later than 24 months after
+      collection.
     </li>
     <li>
       <strong>Messages</strong> are kept only as long as needed to answer them,
-      then deleted. The email provider’s retention is being confirmed before
-      publication.
+      and deleted no later than 12 months after the conversation ends. If you ask
+      us to delete them sooner, we do.
     </li>
   </ul>
 
@@ -260,8 +269,13 @@ const toc = [
 
   <h2 id="contact">Contact</h2>
   <p>
-    The operator’s legal details and a dedicated privacy contact are not yet
-    confirmed. They will be published here and in the imprint before the
-    website is published. This policy has not been reviewed by legal counsel.
+    Write to
+    <a href={`mailto:${site.contact.privacyEmail}`}>{site.contact.privacyEmail}</a>
+    for any question about this policy, or to exercise a right described above.
+    The provider details are in the <a href="/imprint">imprint</a>.
+  </p>
+  <p>
+    This policy has not yet been reviewed by legal counsel, and the notice at the
+    top of the page stays until it has.
   </p>
 </LegalLayout>

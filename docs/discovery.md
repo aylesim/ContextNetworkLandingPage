@@ -139,7 +139,11 @@ preview and is not interactive. It is not a new dashboard.
 
 ## Missing information
 
-- No confirmed legal entity, legal form, registered address or representative.
+- The operator is the two individuals Alessandro Miracapillo and Eduardo
+  Pesole, privately; there is no legal entity, legal form, register entry or
+  VAT number, and no postal address is published (decided 3 December 2026, see
+  `docs/production-checklist.md`).
+- The contact mailbox is confirmed: `hi@contextnet.work`.
 - No confirmed professional contact mailbox, privacy mailbox or removal channel.
 - No confirmed social profiles.
 - No confirmed register court, register number or VAT identification.

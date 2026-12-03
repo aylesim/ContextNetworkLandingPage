@@ -23,10 +23,10 @@ export const site = {
   },
 
   contact: {
-    /** No mailbox has been confirmed. Do not invent one. */
-    email: null as string | null,
-    privacyEmail: null as string | null,
-    removalEmail: null as string | null,
+    /** Confirmed on 3 December 2026. Delivery is not yet tested end to end. */
+    email: "hi@contextnet.work" as string | null,
+    privacyEmail: "hi@contextnet.work" as string | null,
+    removalEmail: "hi@contextnet.work" as string | null,
   },
 
   /** Only profiles that actually exist may be listed. None are confirmed. */
@@ -34,21 +34,28 @@ export const site = {
 
   legal: {
     /**
-     * `true` renders the draft notice on /privacy and /imprint. It must stay
-     * true until the operator, address, representative and contact mailbox are
-     * confirmed. The production checklist is the authority for that decision.
+     * `true` renders the draft notice on /privacy and /imprint. The operator is
+     * confirmed as the two individuals below; no postal address is published
+     * while the project is not a company. Keep this true until the pages have
+     * had legal review. `docs/production-checklist.md` records the decision and
+     * the residual risk.
      */
     draft: true,
-    version: "0.1 (draft)",
-    lastUpdated: "1 December 2026",
+    version: "0.2 (draft)",
+    lastUpdated: "3 December 2026",
 
     operatorName: "Context Network",
-    operatorDescription: "an independent software project in development",
+    operatorDescription:
+      "a private project operated by Alessandro Miracapillo and Eduardo Pesole",
     founders: ["Alessandro Miracapillo", "Eduardo Pesole"],
     city: "Berlin",
     country: "Germany",
 
-    /** Unconfirmed legal facts. Never fill these with plausible values. */
+    /**
+     * No postal address is published while the project is not a company. This
+     * is a deliberate decision, not a missing value: see the residual risk note
+     * in `docs/production-checklist.md`.
+     */
     address: null as string | null,
     representedBy: null as string | null,
     registerCourt: null as string | null,

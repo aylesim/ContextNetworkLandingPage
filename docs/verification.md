@@ -133,7 +133,10 @@ The visual check confirmed:
   minutes", has a closed-pilot question with Yes / Maybe / No, a pilot follow-up
   section and an optional email field.
 - Legal review of the privacy policy and imprint.
-- Real mailboxes, because none are confirmed.
+- A serviceable postal address in the imprint; none is published while the
+  project is not a company.
+- Confirmation that `hi@contextnet.work` receives and sends from an external
+  provider. The address is entered in `site.contact`; delivery is untested.
 - A real-device test (iOS Safari, Android Chrome) and a manual screen-reader
   pass. Automated axe and keyboard checks are not a substitute.
 - Lighthouse against the deployed Cloudflare URL. Local results can differ.
