@@ -77,7 +77,7 @@ export const principles = [
   },
   {
     title: "Two environments, one view",
-    body: "The Internal Network holds people, organisations, projects and posts with a profile here. External Discovery is designed to read public pages on the web. A reliable match by official domain can turn a web result into an internal connection.",
+    body: "The Internal Network holds people, organisations, projects and posts with a profile here. External Discovery is designed to read public pages on the web and show you who is worth approaching, and helps you write the message. Contacting them happens outside the platform.",
   },
 ] as const;
 
@@ -88,10 +88,10 @@ export const developmentStatus = [
   },
   {
     label: "In development",
-    body: "The AI agent, live Search and External Discovery. Where output is simulated, the interface says so.",
+    body: "The AI agent, live Search and External Discovery.",
   },
   {
     label: "Closed",
-    body: "Public registration and the closed pilot. Access opens only when the product and its legal foundations are ready.",
+    body: "Public registration and the closed pilot.",
   },
 ] as const;

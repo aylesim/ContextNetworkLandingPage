@@ -27,7 +27,7 @@ state inspected on 1 December 2026.
 | "Taking the survey does not guarantee a place in the pilot." | The pilot is small and invite-only; the brief asks not to imply admission | True and required. |
 | The site uses no cookies, analytics or tracking scripts. | Implementation: no analytics, no cookie code, no third-party embeds; fonts self-hosted | True for this build. |
 | The survey is hosted by Google Forms and opens in a new tab. | `src/config/site.ts` survey URL; the links use `target="_blank"` | True. |
-| The project is developed by Alessandro Miracapillo (product and engineering) and Eduardo Pesole (operations). | `docs/PROJECT_OVERVIEW.md` §Team | True as recorded in the product repository. |
+| The project is developed by Alessandro Miracapillo and Eduardo Pesole, presented on the site as co-founders. | `docs/PROJECT_OVERVIEW.md` §Team records the two founders; the site labels both "co-founder" at the operator’s request | True. The site no longer splits product and operations roles. |
 | "The mark: a web result, a link, and a member." | `docs/PROJECT_OVERVIEW.md` visual direction; `mockup/src/components/Art.tsx` | True to the established brand motif. |
 | The website is served by Vercel. | `vercel.json`; the Vercel project linked to the GitHub repository | The production host, chosen on 3 December 2026. `contextnet.work` is not attached yet. |
 
