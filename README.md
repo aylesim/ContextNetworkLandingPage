@@ -153,8 +153,21 @@ the site.
 
 ## Deployment
 
-The site is a static Astro build served by Cloudflare Workers Static Assets.
-There is no Worker script, no database, no authentication and no server runtime.
+The site is a static Astro build. The intended production host is Cloudflare
+Workers Static Assets; a public build is currently also served from Vercel at
+`contextnetworklandingpage.vercel.app`. There is no Worker script, no database,
+no authentication and no server runtime.
+
+`astro.config.mjs` builds with `build.format: "file"`, so the pages exist on disk
+as `imprint.html` and `privacy.html`. Cloudflare Workers Static Assets resolves
+`/imprint` to that file. Vercel does not: without configuration, `/imprint`
+returns 404 while `/imprint.html` works, which breaks the footer links.
+`vercel.json` therefore sets `cleanUrls: true`. If the site moves host, check
+that clean URLs still resolve before publishing.
+
+`public/_headers` is Cloudflare syntax. Vercel ignores it, so a Vercel
+deployment serves the pages **without** the CSP and the other security headers
+unless they are added to `vercel.json` as well.
 
 ```bash
 npm ci

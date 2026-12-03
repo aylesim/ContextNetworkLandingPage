@@ -125,6 +125,26 @@ The visual check confirmed:
 - the legal pages are readable, and the draft notice is obvious;
 - the 404 page is on-brand and useful.
 
+### Vercel deployment
+
+Observed on 3 December 2026 against `https://contextnetworklandingpage.vercel.app`:
+
+- `/` → 200, `index, follow`, canonical `https://contextnet.work/`;
+- `/privacy` → **404**, `/imprint` → **404**; the footer links to both;
+- `/privacy.html` → 200, `/imprint.html` → 200;
+- `/privacy/` → 404 (no redirect to `/privacy`);
+- an unknown route → 404 with the custom page;
+- `/sitemap-index.xml`, `/robots.txt`, `/site.webmanifest` → 200;
+- no CSP or security headers: `public/_headers` is Cloudflare syntax and Vercel
+  ignores it;
+- the legal pages are `noindex, nofollow` with the draft notice, as intended
+  while `site.legal.draft` is true.
+
+`vercel.json` with `cleanUrls: true` was added to fix the 404s. It is not
+deployed yet: the Vercel CLI is not authenticated in this environment. Confirm
+after the next deployment that `/privacy` and `/imprint` return 200 and that the
+extension-bearing URLs redirect.
+
 ## Not verified
 
 - Production deployment, custom domain, TLS and DNS.
