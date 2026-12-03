@@ -12,32 +12,33 @@ Last reviewed: 3 December 2026.
 
 ### 1. Operator identity and legal details
 
-**Decided on 3 December 2026.** The website is operated by the two individuals
+**Updated on 3 December 2026.** The website is operated by the two individuals
 Alessandro Miracapillo and Eduardo Pesole as a private project. There is no
-company, no register entry and no VAT number, so none is published. The operator
-and the contact mailbox are now entered in `src/config/site.ts` → `site.legal`
-and `site.contact`.
+company, no register entry and no VAT number, so none is published. The postal
+address, Friedelstraße 49, 12047 Berlin, is now published in the imprint and the
+privacy policy, which closes the § 5(1) No. 1 DDG gap. The operator, address and
+contact mailbox are entered in `src/config/site.ts` → `site.legal` and
+`site.contact`.
 
-**Residual risk, accepted by the operator.** No postal address is published
-while the project is not a company. § 5 DDG requires a postal address for
-provider identification, so the imprint is incomplete on that point. A
-competitor or an association could send a warning letter (Abmahnung) with costs.
-The mitigation is to publish a serviceable address — a real one, not a PO box —
-before the site is actively promoted, or as soon as a legal entity exists. Do not
-present the page as complete: the draft notice stays until this is resolved and
-counsel has reviewed the wording.
+Open questions for counsel, marked with HTML comments in the pages:
+
+- whether the two founders operate as a GbR, and whether it must be named;
+- whether they are joint controllers under Art. 26 GDPR.
 
 Still open:
 
 - [ ] Confirm the legal form if an entity is created, and add its register court,
       register number and VAT number.
-- [ ] Add a serviceable postal address when one exists, then remove this note.
+- [x] Publish a serviceable postal address: Friedelstraße 49, 12047 Berlin.
 - [x] Operator: Alessandro Miracapillo and Eduardo Pesole, as private
       individuals.
 - [x] Record the decision that no data protection officer is required (Art. 37
       GDPR threshold not met; revisit if processing changes).
 - [x] Competent supervisory authority: Berliner Beauftragte für Datenschutz und
-      Informationsfreiheit. Revisit if either operator resides outside Berlin.
+      Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin. Revisit if either
+      operator resides outside Berlin.
+- [ ] Decide whether a § 36 VSBG statement is required in the dispute-resolution
+      section.
 
 Do not publish a company, a register entry or a VAT number unless one exists. Do
 not infer an entity from the project name or the brand.
@@ -67,14 +68,13 @@ not infer an entity from the project name or the brand.
 - [ ] Confirm the legal bases in the privacy table.
 - [ ] Confirm the hosting, survey and email processing descriptions.
 - [ ] Confirm the retention periods now stated: 24 months for survey responses,
-      12 months after a conversation ends for messages, Vercel's own
-      configuration for request logs. These are commitments, not placeholders.
-- [ ] Confirm the transfer position for Vercel and Google (Data Privacy
-      Framework certification where it applies, standard contractual clauses
-      otherwise) and the safeguards actually in place.
+      30 days for Vercel request logs, 12 months after a conversation ends for
+      messages. These are commitments, not placeholders.
+- [ ] Confirm the transfer position for Vercel, Google and Zoho as stated in the
+      transfers list.
 - [ ] Confirm the dispute-resolution statement and the §18(2) MStV line.
 - [ ] Confirm the supervisory authority and the absence of a DPO.
-- [x] Version and date updated in `site.legal` (0.2, 3 December 2026).
+- [x] Version and date updated in `site.legal` (0.3, 3 December 2026).
 
 The pages are drafts and say so. Do not remove the draft notice before review.
 
@@ -108,18 +108,23 @@ is not attached yet.
       `wrangler` dependency and the `deploy` scripts).
 - [ ] Confirm the Vercel project owner, plan and team, and the custom domain.
 - [ ] Confirm the Vercel entity, DPA, subprocessors, function regions and log
-      retention for the account actually used. The site is static; no functions
-      are deployed.
+      retention for the account actually used. The site is static except for the
+      `/api/contact` serverless function, which sends mail through Zoho SMTP.
 - [ ] Confirm whether Vercel Web Analytics or Speed Insights is enabled. Neither
       is in this build. If one is added, update the privacy policy and the
       consent analysis before enabling it.
 - [ ] Confirm that no other analytics, cookie, pixel or third-party script is
       added.
-- [ ] Confirm Zoho Mail's DPA, its EU hosting region and its retention, now that
-      the provider is named in the privacy policy.
+- [ ] Confirm Zoho Mail's DPA, its EU hosting region, its retention and the
+      support-access route from India, now that all three are named in the
+      privacy policy.
+- [ ] Set `ZOHO_SMTP_USER`, `ZOHO_SMTP_PASS` and `CONTACT_TO` in the Vercel
+      project environment, and confirm the contact form delivers a message.
+- [ ] Confirm the Vercel plan's DPA covers the account. The privacy policy
+      carries a `TODO` comment because the DPA may only cover paid plans.
 - [ ] Confirm that the security headers and CSP in `vercel.json` are actually
-      served on the production domain, and that `cleanUrls` resolves `/privacy`
-      and `/imprint`.
+      served on the production domain, and that `cleanUrls` resolves `/privacy`,
+      `/imprint` and `/contact`.
 
 ### 6. Domain, DNS and email
 

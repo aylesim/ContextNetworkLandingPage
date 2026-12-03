@@ -43,6 +43,32 @@ test.describe("routes and metadata", () => {
       "Alessandro Miracapillo and Eduardo Pesole",
     );
     await expect(page.locator("body")).toContainText("hi@contextnet.work");
+    await expect(page.locator("body")).toContainText("Friedelstraße 49");
+  });
+
+  test("the contact page renders its form and links the privacy policy", async ({
+    page,
+  }) => {
+    const response = await page.goto("/contact");
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("h1")).toHaveText("Write to us.");
+    await expect(page.locator('input[name="name"]')).toBeVisible();
+    await expect(page.locator('input[name="email"]')).toBeVisible();
+    await expect(page.locator('textarea[name="message"]')).toBeVisible();
+    await expect(page.locator('input[name="company"]')).toHaveCount(1);
+    await expect(page.locator('a[href="/privacy"]').first()).toBeVisible();
+  });
+
+  test("every page footer links Privacy, Imprint and Contact", async ({
+    page,
+  }) => {
+    for (const path of ["/", "/privacy", "/imprint", "/contact"]) {
+      await page.goto(path);
+      const footer = page.locator(".site-footer");
+      await expect(footer.locator('a[href="/privacy"]')).toHaveCount(1);
+      await expect(footer.locator('a[href="/imprint"]')).toHaveCount(1);
+      await expect(footer.locator('a[href="/contact"]')).toHaveCount(1);
+    }
   });
 
   test("unknown routes return the 404 page with a 404 status", async ({

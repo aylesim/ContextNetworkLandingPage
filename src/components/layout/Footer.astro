@@ -55,24 +55,23 @@ const currentYear = new Date().getFullYear();
 
       <div class="footer-col footer-contact">
         <p class="footer-label">Contact</p>
-        {
-          site.contact.email ? (
-            <a class="footer-survey" href={`mailto:${site.contact.email}`}>
-              {site.contact.email}
-            </a>
-          ) : (
+        <ul>
+          {
+            site.contact.email && (
+              <li>
+                <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+              </li>
+            )
+          }
+          <li>
             <a
-              class="footer-survey"
-              href={site.survey.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/contact"
+              aria-current={path === "/contact" ? "page" : undefined}
             >
-              Research survey
-              <span aria-hidden="true">↗</span>
-              <span class="sr-only">(opens in a new tab)</span>
+              Contact form
             </a>
-          )
-        }
+          </li>
+        </ul>
         <p class="small footer-note">
           Write to us, or take the research survey to register interest in the
           pilot.
@@ -84,7 +83,9 @@ const currentYear = new Date().getFullYear();
       <p class="small">
         © {currentYear} {site.name}. Context Network is a working name.
       </p>
-      <p class="small">No cookies, no analytics, no tracking scripts.</p>
+      <p class="small">
+        No cookies, no analytics, no tracking scripts on this website.
+      </p>
     </div>
   </div>
 </footer>

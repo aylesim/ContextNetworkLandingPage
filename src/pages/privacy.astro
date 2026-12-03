@@ -7,6 +7,7 @@ const toc = [
   { href: "#site", label: "What this site is" },
   { href: "#data", label: "What we process" },
   { href: "#survey", label: "The research survey" },
+  { href: "#contact-form", label: "Contact form" },
   { href: "#cookies", label: "Cookies" },
   { href: "#recipients", label: "Who else sees it" },
   { href: "#transfers", label: "Transfers outside the EU" },
@@ -31,16 +32,18 @@ const toc = [
 
   <h2 id="who">Who we are</h2>
   <p>
-    Context Network is a private project in early development, run from Berlin,
-    Germany by Alessandro Miracapillo and Eduardo Pesole. They are the
-    controllers for the processing described here. You can reach them at
+    Alessandro Miracapillo and Eduardo Pesole, Friedelstraße 49, 12047 Berlin,
+    Germany,
     <a href={`mailto:${site.contact.privacyEmail}`}>{site.contact.privacyEmail}</a>.
-    The provider details are in the <a href="/imprint">imprint</a>.
+    They are the controllers for the processing described here. Context Network
+    is a private project in early development, run from Berlin, Germany. The
+    provider details are in the <a href="/imprint">imprint</a>.
   </p>
+  <!-- TODO: lawyer review – joint controllers (Art. 26 GDPR) or company/GbR as controller -->
   <p>
-    We have not appointed a data protection officer, because the processing
-    described here does not meet the threshold in Art. 37 GDPR. Requests about
-    your data go to the same address.
+    We have not appointed a data protection officer, as we are not required to
+    under Art. 37 GDPR and § 38 BDSG. Requests about your data go to the same
+    address.
   </p>
   <p>
     You can complain to the supervisory authority competent for our
@@ -53,16 +56,33 @@ const toc = [
       {site.legal.supervisoryAuthority.name}
       <span aria-hidden="true">↗</span>
       <span class="sr-only">(opens in a new tab)</span>
-    </a>.
+    </a>, {site.legal.supervisoryAuthority.address}.
   </p>
 
   <h2 id="site">What this site is</h2>
   <p>
-    This is a static website that describes Context Network and links to a
-    research survey. It does not create accounts, provide the product, accept
-    payments or run a content management system. It does not set cookies and
-    does not use analytics or advertising.
+    This is a static website that describes Context Network, links to a research
+    survey and offers a contact form. It does not create accounts, provide the
+    product, accept payments or run a content management system. It does not set
+    cookies and does not use analytics or advertising.
   </p>
+  <p>
+    This website is hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA
+    91723, USA. When you visit the site, Vercel processes technical request data
+    (IP address, requested URL, date and time, browser/user agent) to deliver the
+    website and protect it against abuse. Legal basis: Art. 6(1)(f) GDPR (our
+    legitimate interest in a secure, working website). See
+    <a
+      href="https://vercel.com/legal/privacy-policy"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Vercel’s privacy notice
+      <span aria-hidden="true">↗</span>
+      <span class="sr-only">(opens in a new tab)</span>
+    </a>.
+  </p>
+  <!-- TODO: lawyer review – Vercel DPA only covers Pro/Enterprise plans; check our plan -->
 
   <h2 id="data">What we process, and why</h2>
   <table>
@@ -87,10 +107,14 @@ const toc = [
       </tr>
       <tr>
         <td>Answering a message you send us</td>
-        <td>Your email address and the content of your message</td>
         <td>
-          Legitimate interests or steps prior to a contract, depending on the
-          request
+          Your email address and the content of your message, or your name, email
+          address and message if you use the contact form
+        </td>
+        <td>
+          Art. 6(1)(f) GDPR (our legitimate interest in answering you) or, if
+          your message is about joining the pilot or another agreement with us,
+          Art. 6(1)(b) GDPR (steps prior to a contract).
         </td>
       </tr>
       <tr>
@@ -109,8 +133,8 @@ const toc = [
     not sell personal data.
   </p>
   <p>
-    Messages sent to the published address are handled by Zoho Mail, as
-    described under “Who else sees it”.
+    Messages sent to the published address or through the contact form are
+    handled by Zoho Mail, as described under “Who else sees it”.
   </p>
 
   <h2 id="survey">The research survey</h2>
@@ -129,8 +153,9 @@ const toc = [
   </p>
   <p>
     Please do not include sensitive personal information in free-text answers.
-    If you want a response about your own data, use the contact route in the
-    imprint rather than the survey.
+    If you want a response about your own data, write to
+    <a href={`mailto:${site.contact.privacyEmail}`}>{site.contact.privacyEmail}</a>
+    rather than the survey.
   </p>
   <p>
     Google may process survey data outside the European Economic Area. See
@@ -145,18 +170,42 @@ const toc = [
     </a>
     for Google’s own practices.
   </p>
+  <!-- TODO: lawyer review – Google's role with a personal Google account -->
+  <p>
+    You can withdraw your consent at any time by writing to
+    <a href={`mailto:${site.contact.privacyEmail}`}>{site.contact.privacyEmail}</a>.
+    We will then delete your answers and, if given, your email address from
+    Google Forms and the linked response spreadsheet. Withdrawal does not affect
+    processing carried out before it. At the latest, we delete all survey
+    responses from both places 24 months after collection.
+  </p>
+
+  <h2 id="contact-form">Contact form</h2>
+  <p>
+    If you use our contact form, we process your name, email address and message
+    to answer you. The form is sent through our hosting provider Vercel and
+    delivered to our mailbox at Zoho Mail; we do not store it in any other
+    database. Legal basis: Art. 6(1)(f) GDPR or, if your message concerns joining
+    the pilot, Art. 6(1)(b) GDPR. We delete messages no later than 12 months
+    after the conversation ends, or sooner on request.
+  </p>
 
   <h2 id="cookies">Cookies and similar technologies</h2>
   <p>
-    This website does not set cookies, does not use local storage for tracking,
-    and does not load analytics, advertising pixels or third-party scripts. The
-    fonts are served from this domain. The only third-party request happens when
-    you choose to open the survey, which leaves this site for Google’s domain.
+    This website does not set cookies and does not use local storage, session
+    storage or any other browser storage. It does not load analytics, advertising
+    pixels or third-party scripts. The fonts are served from this domain. The
+    only third-party request happens when you choose to open the survey, which
+    leaves this site for Google’s domain.
   </p>
   <p>
     Because the website does not set non-essential cookies, it does not show a
     cookie banner. If that changes, this section and the consent mechanism will
     change before the code does.
+  </p>
+  <p>
+    If you open the survey, you leave this website; Google may set its own
+    cookies there under Google’s privacy policy.
   </p>
 
   <h2 id="recipients">Who else sees it</h2>
@@ -183,7 +232,8 @@ const toc = [
     </li>
     <li>
       <strong>Zoho</strong> hosts the mailbox on this domain through Zoho Mail
-      and processes messages you send to the published address. Its
+      and processes messages you send to the published address or through the
+      contact form. Its
       <a
         href="https://www.zoho.com/privacy.html"
         target="_blank"
@@ -202,13 +252,23 @@ const toc = [
   </p>
 
   <h2 id="transfers">Transfers outside the EU</h2>
-  <p>
-    Vercel and Google are international providers and may process data outside
-    the European Economic Area. Where a transfer requires safeguards, we rely on
-    the provider’s certification under the EU–US Data Privacy Framework where it
-    applies, and otherwise on the standard contractual clauses that the provider
-    offers. Zoho Mail for this domain is hosted in the European Union.
-  </p>
+  <ul>
+    <li>
+      <strong>Vercel (USA)</strong>: EU–US Data Privacy Framework where
+      applicable, otherwise Standard Contractual Clauses.
+    </li>
+    <li>
+      <strong>Google (survey)</strong>: may process data outside the EEA under
+      Google’s own terms.
+    </li>
+    <li>
+      <strong>Zoho</strong> (possible support access from India): Standard
+      Contractual Clauses. Our mailbox is provided by Zoho Mail and stored in
+      Zoho’s EU data centre. In limited cases, Zoho staff in India may access
+      data for technical support; Zoho covers this with Standard Contractual
+      Clauses in its data processing agreement.
+    </li>
+  </ul>
   <p>
     The website itself is served from Vercel’s network. We do not operate a
     separate application server for this site.
@@ -217,9 +277,9 @@ const toc = [
   <h2 id="retention">How long we keep it</h2>
   <ul>
     <li>
-      <strong>Technical request data</strong> is retained by Vercel according
-      to the configuration of our account. We keep no separate copy and do not
-      use it to build profiles.
+      <strong>Technical request data</strong> is kept by Vercel only as long as
+      needed to deliver and secure the website, and for no longer than 30 days.
+      We do not keep a separate copy.
     </li>
     <li>
       <strong>Survey responses</strong> are kept for the research and pilot
@@ -227,25 +287,30 @@ const toc = [
       collection.
     </li>
     <li>
-      <strong>Messages</strong> are kept only as long as needed to answer them,
-      and deleted no later than 12 months after the conversation ends. If you ask
-      us to delete them sooner, we do.
+      <strong>Messages</strong>, whether sent by email or through the contact
+      form, are kept only as long as needed to answer them, and deleted no later
+      than 12 months after the conversation ends. If you ask us to delete them
+      sooner, we do.
     </li>
   </ul>
 
   <h2 id="rights">Your rights</h2>
   <p>
-    If the GDPR applies, you have the right to access your personal data, to
-    have it corrected or erased, to restrict or object to its processing, and to
-    receive it in a portable format. Where processing is based on consent, you
-    can withdraw consent at any time; withdrawal does not affect processing that
+    Under the GDPR, you have the right to access your personal data, to have it
+    corrected or erased, to restrict or object to its processing, and to receive
+    it in a portable format. Where processing is based on consent, you can
+    withdraw consent at any time; withdrawal does not affect processing that
     happened before it.
   </p>
   <p>
-    To exercise these rights, use the contact route published in the
-    <a href="/imprint">imprint</a>. We answer within one month, as required by
-    Art. 12(3) GDPR. You can also complain to the supervisory authority named
-    above or to the authority in your own country.
+    To exercise these rights, write to
+    <a href={`mailto:${site.contact.privacyEmail}`}>{site.contact.privacyEmail}</a>
+    or use the <a href="/contact">contact form</a>. We answer within one month, as
+    required by Art. 12(3) GDPR. This period can be extended by two further
+    months where necessary, taking into account the complexity and number of
+    requests. If so, we will tell you within the first month. You can also
+    complain to the supervisory authority named above or to the authority in your
+    own country.
   </p>
   <p>
     There is no automated decision-making with legal or similarly significant
@@ -256,8 +321,9 @@ const toc = [
   <p>
     This website is intended for professional audiences and is not directed at
     children. The survey is intended for adults. We do not knowingly collect
-    personal data from children. If you believe a child has provided data,
-    contact us through the imprint and we will delete it.
+    personal data from children. If you believe a child has provided data, write
+    to <a href={`mailto:${site.contact.privacyEmail}`}>{site.contact.privacyEmail}</a>
+    and we will delete it.
   </p>
 
   <h2 id="changes">Changes</h2>
@@ -271,8 +337,9 @@ const toc = [
   <p>
     Write to
     <a href={`mailto:${site.contact.privacyEmail}`}>{site.contact.privacyEmail}</a>
-    for any question about this policy, or to exercise a right described above.
-    The provider details are in the <a href="/imprint">imprint</a>.
+    or use the <a href="/contact">contact form</a> for any question about this
+    policy, or to exercise a right described above. The provider details are in
+    the <a href="/imprint">imprint</a>.
   </p>
   <p>
     This policy has not yet been reviewed by legal counsel, and the notice at the

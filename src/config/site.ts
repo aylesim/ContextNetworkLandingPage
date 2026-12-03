@@ -29,6 +29,7 @@ export const site = {
     removalEmail: "hi@contextnet.work" as string | null,
   },
 
+
   /** Only profiles that actually exist may be listed. None are confirmed. */
   social: [] as Array<{ label: string; url: string }>,
 
@@ -41,7 +42,7 @@ export const site = {
      * the residual risk.
      */
     draft: true,
-    version: "0.2 (draft)",
+    version: "0.3 (draft)",
     lastUpdated: "3 December 2026",
 
     operatorName: "Context Network",
@@ -51,19 +52,21 @@ export const site = {
     city: "Berlin",
     country: "Germany",
 
-    /**
-     * No postal address is published while the project is not a company. This
-     * is a deliberate decision, not a missing value: see the residual risk note
-     * in `docs/production-checklist.md`.
-     */
-    address: null as string | null,
-    representedBy: null as string | null,
+    /** Postal address of the operators, confirmed on 3 December 2026. */
+    address: {
+      street: "Friedelstraße 49",
+      postcode: "12047",
+      city: "Berlin",
+      country: "Germany",
+    },
+    representedBy: "Alessandro Miracapillo and Eduardo Pesole",
     registerCourt: null as string | null,
     registerNumber: null as string | null,
     vatId: null as string | null,
 
     supervisoryAuthority: {
       name: "Berliner Beauftragte für Datenschutz und Informationsfreiheit",
+      address: "Alt-Moabit 59–61, 10555 Berlin",
       url: "https://www.datenschutz-berlin.de/",
     },
   },

@@ -5,6 +5,7 @@ import { site } from "../config/site";
 const toc = [
   { href: "#provider", label: "Provider" },
   { href: "#contact", label: "Contact" },
+  { href: "#survey", label: "Research survey" },
   { href: "#responsible", label: "Responsible for content" },
   { href: "#register", label: "Register and VAT" },
   { href: "#dispute", label: "Dispute resolution" },
@@ -24,23 +25,28 @@ const toc = [
 
   <h2 id="provider">Provider</h2>
   <p>
-    <strong>{site.legal.operatorName}</strong><br />
-    {site.legal.operatorDescription}<br />
-    {site.legal.city}, {site.legal.country}
+    <strong>Alessandro Miracapillo and Eduardo Pesole</strong><br />
+    Friedelstraße 49<br />
+    12047 Berlin<br />
+    Germany
   </p>
   <p>
     Context Network is a working name. It is not a registered company, so there
     is no legal form, register entry, register number or VAT identification
     number to publish. The project is in early development.
   </p>
+  <!-- TODO: lawyer review – do the two founders operate as a GbR? If so, name it here -->
 
   <h2 id="contact">Contact</h2>
   <p>
     Email:
-    <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+    <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
+    Contact form: <a href="/contact">/contact</a>
   </p>
+
+  <h2 id="survey">Research survey</h2>
   <p>
-    You can also use the
+    The
     <a
       href={site.survey.url}
       target="_blank"
@@ -50,14 +56,15 @@ const toc = [
       <span aria-hidden="true">↗</span>
       <span class="sr-only">(opens in a new tab)</span>
     </a>
-    to tell us about your work and register interest in the pilot.
+    is a separate optional route: it tells us about your work and registers
+    interest in the pilot. It is not a contact channel for legal or privacy
+    requests.
   </p>
 
   <h2 id="responsible">Responsible for content</h2>
   <p>
-    Responsible for the content of this website under § 18(2) MStV:
-    Alessandro Miracapillo and Eduardo Pesole, reachable at the email address
-    above.
+    Responsible for content: Alessandro Miracapillo and Eduardo Pesole,
+    Friedelstraße 49, 12047 Berlin, Germany.
   </p>
 
   <h2 id="register">Register and VAT</h2>
@@ -70,9 +77,9 @@ const toc = [
   <h2 id="dispute">Dispute resolution</h2>
   <p>
     We are not obliged and do not intend to participate in dispute resolution
-    proceedings before a consumer arbitration board. This statement will be
-    reviewed against the applicable rules before publication.
+    proceedings before a consumer arbitration board.
   </p>
+  <!-- TODO: lawyer review – § 36 VSBG statement needed? -->
 
   <h2 id="liability">Liability for content and links</h2>
   <p>
@@ -92,10 +99,10 @@ const toc = [
 
   <h2 id="copyright">Copyright</h2>
   <p>
-    The text, design and code of this website are protected by copyright. The
-    Context Network name and mark belong to the project. Reproduction or use
-    beyond the limits of copyright law requires written permission, unless the
-    material is offered under a separate licence.
+    Texts, design and code on this website are protected by copyright. Unless
+    otherwise stated, rights are held by Alessandro Miracapillo and Eduardo
+    Pesole. Reproduction or use beyond the limits of copyright law requires
+    written permission, unless the material is offered under a separate licence.
   </p>
   <p>
     Product screenshots on this website show the development mockup with
