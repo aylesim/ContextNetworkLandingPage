@@ -1,48 +1,60 @@
 # Production checklist
 
 The site is **not production-ready**. The build, tests and deployment
-configuration are complete, but essential legal and contact facts are missing.
-This file is the release gate. Close every **P0** item before publishing.
+configuration are complete, and the operator and contact mailbox are now
+confirmed. What remains is legal review, a serviceable postal address for the
+imprint, and the hosting and DNS decisions. This file is the release gate. Close
+every **P0** item before publishing.
 
-Last reviewed: 1 December 2026.
+Last reviewed: 3 December 2026.
 
 ## P0 — must be closed before publication
 
 ### 1. Operator identity and legal details
 
-The operator is currently described only as "Context Network, an independent
-software project in development, Berlin, Germany". That is not a legal identity.
+**Decided on 3 December 2026.** The website is operated by the two individuals
+Alessandro Miracapillo and Eduardo Pesole as a private project. There is no
+company, no register entry and no VAT number, so none is published. The operator
+and the contact mailbox are now entered in `src/config/site.ts` → `site.legal`
+and `site.contact`.
 
-Confirm and enter in `src/config/site.ts` → `site.legal`:
+**Residual risk, accepted by the operator.** No postal address is published
+while the project is not a company. § 5 DDG requires a postal address for
+provider identification, so the imprint is incomplete on that point. A
+competitor or an association could send a warning letter (Abmahnung) with costs.
+The mitigation is to publish a serviceable address — a real one, not a PO box —
+before the site is actively promoted, or as soon as a legal entity exists. Do not
+present the page as complete: the draft notice stays until this is resolved and
+counsel has reviewed the wording.
 
-- [ ] The legal entity or natural person operating the website (exact name).
-- [ ] Legal form, if a company.
-- [ ] Registered address, including street, postcode and city.
-- [ ] The person authorised to represent the operator.
-- [ ] Commercial register court and number, if registered.
-- [ ] VAT identification number, if one exists.
-- [ ] Whether the company has been incorporated, and its current status.
-- [ ] The competent supervisory authority for the confirmed establishment
-      (Berliner Beauftragte für Datenschutz und Informationsfreiheit if Berlin).
-- [ ] Whether a data protection officer is required; record the decision.
+Still open:
 
-Do not infer any of these from the project name, the founders' names or the
-brand. Do not publish "Context Network GmbH" or any other entity unless it is
-confirmed.
+- [ ] Confirm the legal form if an entity is created, and add its register court,
+      register number and VAT number.
+- [ ] Add a serviceable postal address when one exists, then remove this note.
+- [x] Operator: Alessandro Miracapillo and Eduardo Pesole, as private
+      individuals.
+- [x] Record the decision that no data protection officer is required (Art. 37
+      GDPR threshold not met; revisit if processing changes).
+- [x] Competent supervisory authority: Berliner Beauftragte für Datenschutz und
+      Informationsfreiheit. Revisit if either operator resides outside Berlin.
+
+Do not publish a company, a register entry or a VAT number unless one exists. Do
+not infer an entity from the project name or the brand.
 
 ### 2. Contact and privacy channels
 
-- [ ] Confirm the professional mailbox on `contextnet.work` (Zoho Mail) and its
-      exact address.
-- [ ] Add it to `site.contact.email`.
-- [ ] Add a privacy contact and a removal contact for people named in External
-      Discoveries, if different.
-- [ ] Test that the mailbox receives and sends.
-- [ ] Add the address to the footer, imprint and privacy policy.
+- [x] Confirmed the professional mailbox: `hi@contextnet.work` (Zoho Mail on
+      `contextnet.work`), on 3 December 2026.
+- [x] Entered it in `site.contact.email`, `privacyEmail` and `removalEmail`. One
+      mailbox serves all three; split it if the volume justifies it.
+- [x] The footer, imprint and privacy policy show it, with the survey kept as an
+      alternative route.
+- [ ] Test that the mailbox receives and sends, including from an external
+      provider.
 - [ ] Confirm response handling for data-subject requests within one month.
-
-No email is invented in this repository. Until this is closed, the footer and
-legal pages use the research survey as the only public route.
+- [ ] Consider a separate removal contact for people named in External
+      Discoveries once that feature is live.
 
 ### 3. Legal review
 
@@ -54,12 +66,15 @@ legal pages use the research survey as the only public route.
       banner is implemented; confirm that conclusion for the final build.
 - [ ] Confirm the legal bases in the privacy table.
 - [ ] Confirm the hosting, survey and email processing descriptions.
-- [ ] Confirm the retention periods (currently "to be confirmed").
-- [ ] Confirm the transfer position for Cloudflare and Google, and the
-      safeguards actually in place.
+- [ ] Confirm the retention periods now stated: 24 months for survey responses,
+      12 months after a conversation ends for messages, Cloudflare's own
+      configuration for request logs. These are commitments, not placeholders.
+- [ ] Confirm the transfer position for Cloudflare and Google (Data Privacy
+      Framework certification where it applies, standard contractual clauses
+      otherwise) and the safeguards actually in place.
 - [ ] Confirm the dispute-resolution statement and the §18(2) MStV line.
 - [ ] Confirm the supervisory authority and the absence of a DPO.
-- [ ] Update the version and date in `site.legal`.
+- [x] Version and date updated in `site.legal` (0.2, 3 December 2026).
 
 The pages are drafts and say so. Do not remove the draft notice before review.
 
@@ -94,8 +109,8 @@ The intended host is Cloudflare Workers Static Assets. The site is not deployed.
       before enabling it.
 - [ ] Confirm that no other analytics, cookie, pixel or third-party script is
       added.
-- [ ] If an email provider is added, name it and its retention in the privacy
-      policy.
+- [ ] Confirm Zoho Mail's DPA, its EU hosting region and its retention, now that
+      the provider is named in the privacy policy.
 
 ### 6. Domain, DNS and email
 
@@ -150,14 +165,14 @@ Observed on 1 December 2026:
 
 ### 8. Legal pages go live
 
-- [ ] Fill every `null` in `site.legal`.
-- [ ] Add the contact and privacy mailboxes.
-- [ ] Update the version and date.
-- [ ] Review the rendered pages.
+- [ ] Resolve the postal-address gap in item 1, or accept it in writing.
+- [x] Contact and privacy mailboxes entered (`hi@contextnet.work`).
+- [x] Version and date updated.
+- [ ] Review the rendered pages after the copy changes of 3 December 2026.
 - [ ] Set `site.legal.draft` to `false`.
 - [ ] Rebuild and confirm the draft notice and `noindex` are gone.
 - [ ] Remove the "draft" wording from the pages' copy if it is no longer true
-      (the notice is conditional; the body should still be final).
+      (the notice is conditional; the body is otherwise final).
 - [ ] Keep the pages reachable from every page footer.
 
 ### 9. Content accuracy
@@ -227,8 +242,8 @@ The site is designed to let a reviewer answer the ten questions quickly:
    and what is in development, and the product screens are labelled previews.
 7. **Who is responsible?** The About section names the two founders and their
    roles; the Imprint will name the legal operator once confirmed.
-8. **How to contact?** The footer and pilot section link the live survey; the
-   Imprint will add the mailbox.
+8. **How to contact?** The footer, the pilot section and the Imprint give the
+   confirmed mailbox (`hi@contextnet.work`) and the live survey.
 9. **Professional domain?** `https://contextnet.work`, with a canonical,
    sitemap, robots file and legal pages.
 10. **Genuine technical direction?** The product vocabulary, the evidence trail

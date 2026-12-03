@@ -40,8 +40,9 @@ test.describe("routes and metadata", () => {
     await expect(page.locator("h1")).toHaveText("Imprint");
     await expect(page.locator(".draft")).toContainText("not for publication");
     await expect(page.locator("body")).toContainText(
-      "The legal entity that will operate this website",
+      "Alessandro Miracapillo and Eduardo Pesole",
     );
+    await expect(page.locator("body")).toContainText("hi@contextnet.work");
   });
 
   test("unknown routes return the 404 page with a 404 status", async ({

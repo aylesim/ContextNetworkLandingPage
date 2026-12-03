@@ -46,7 +46,7 @@ The site does not claim, because the product repository does not support it:
   "end-to-end encrypted" or "enterprise-grade".
 - AWS infrastructure, AWS Activate, cloud credits or a funding application.
 - Social media profiles, because none are confirmed.
-- A contact email, because no mailbox is confirmed.
+- A postal address, because the project is not a registered company.
 
 It also avoids the generic AI-startup vocabulary the brief prohibits:
 "revolutionising", "unlock", "seamless", "game-changing", "harness the power",
