@@ -151,9 +151,10 @@ the site.
 
 ## Deployment
 
-The site is a static Astro build served by **Vercel** at
-`contextnetworklandingpage.vercel.app`. It is a static build with no server
-runtime, no database and no authentication.
+The site is a static Astro build served by **Vercel**. Production is
+**https://www.contextnet.work**; `contextnet.work` redirects to `www` with a 308.
+The legacy `contextnetworklandingpage.vercel.app` still answers. There is no
+server runtime, no database and no authentication.
 
 Configuration lives in [`vercel.json`](vercel.json):
 

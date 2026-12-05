@@ -113,6 +113,34 @@ The visual check confirmed:
 
 ### Vercel deployment
 
+Observed on 5 December 2026 against the production domain.
+
+`https://contextnet.work/*` answers **308** and redirects to
+`https://www.contextnet.work/*`. On the `www` host:
+
+- `/` → 200, `index, follow`;
+- `/privacy` → 200, `index, follow`, no draft notice;
+- `/imprint` → 200, `index, follow`, no draft notice;
+- `/privacy.html` and `/imprint.html` → 308 to the clean URLs;
+- an unknown route → 404 with the custom page;
+- `/sitemap-index.xml`, `/robots.txt` → 200;
+- `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy`,
+  `X-Frame-Options`, `Permissions-Policy`, `Cross-Origin-Opener-Policy` and
+  `Strict-Transport-Security` are all present.
+
+Two inconsistencies, both harmless for a static marketing page but worth a
+decision:
+
+- the canonical, `og:url` and the sitemap use the apex `https://contextnet.work`,
+  while the site is served from `www`. Either make the apex the primary domain in
+  Vercel, or change `site.url` to `https://www.contextnet.work`;
+- DKIM and DMARC for `contextnet.work` do not resolve: `zoho._domainkey` and
+  `_dmarc` fall through to Porkbun's wildcard CNAME (`pixie.porkbun.com`), as
+  does any unlisted name. Mail from `hi@contextnet.work` therefore has no
+  published key and no policy, which hurts deliverability.
+
+### Earlier Vercel deployment
+
 Observed on 3 December 2026 against `https://contextnetworklandingpage.vercel.app`,
 before the headers moved into `vercel.json`:
 

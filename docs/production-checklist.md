@@ -125,8 +125,9 @@ If the survey changes, update the copy, the privacy policy and
 
 ### 5. Hosting and data processing
 
-The host is **Vercel**. The site is deployed from the GitHub repository at
-`contextnetworklandingpage.vercel.app`; `contextnet.work` is being attached.
+The host is **Vercel**. Production is **https://www.contextnet.work**; the apex
+`contextnet.work` redirects there with a 308. The legacy
+`contextnetworklandingpage.vercel.app` still answers.
 
 - [x] Chosen production host: Vercel. The Cloudflare Workers configuration was
       removed on 3 December 2026 (`wrangler.jsonc`, `public/_headers`, the
