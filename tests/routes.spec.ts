@@ -3,17 +3,17 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 test.describe("routes and metadata", () => {
-  test("privacy policy is a complete draft with a working contents list", async ({
+  test("privacy policy is published with a working contents list", async ({
     page,
   }) => {
     const response = await page.goto("/privacy");
     expect(response?.status()).toBe(200);
 
     await expect(page.locator("h1")).toHaveText("Privacy Policy");
-    await expect(page.locator(".draft")).toContainText("Draft for review");
+    await expect(page.locator(".draft")).toHaveCount(0);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       "content",
-      /noindex/,
+      /index/,
     );
 
     const broken = await page.evaluate(() => {
@@ -31,14 +31,14 @@ test.describe("routes and metadata", () => {
     expect(broken).toEqual([]);
   });
 
-  test("imprint is a draft and names the provider honestly", async ({
+  test("imprint is published and names the provider honestly", async ({
     page,
   }) => {
     const response = await page.goto("/imprint");
     expect(response?.status()).toBe(200);
 
     await expect(page.locator("h1")).toHaveText("Imprint");
-    await expect(page.locator(".draft")).toContainText("not for publication");
+    await expect(page.locator(".draft")).toHaveCount(0);
     await expect(page.locator("body")).toContainText(
       "Alessandro Miracapillo and Eduardo Pesole",
     );
@@ -46,28 +46,12 @@ test.describe("routes and metadata", () => {
     await expect(page.locator("body")).toContainText("Friedelstraße 49");
   });
 
-  test("the contact page renders its form and links the privacy policy", async ({
-    page,
-  }) => {
-    const response = await page.goto("/contact");
-    expect(response?.status()).toBe(200);
-    await expect(page.locator("h1")).toHaveText("Write to us.");
-    await expect(page.locator('input[name="name"]')).toBeVisible();
-    await expect(page.locator('input[name="email"]')).toBeVisible();
-    await expect(page.locator('textarea[name="message"]')).toBeVisible();
-    await expect(page.locator('input[name="company"]')).toHaveCount(1);
-    await expect(page.locator('a[href="/privacy"]').first()).toBeVisible();
-  });
-
-  test("every page footer links Privacy, Imprint and Contact", async ({
-    page,
-  }) => {
-    for (const path of ["/", "/privacy", "/imprint", "/contact"]) {
+  test("every page footer links Privacy and Imprint", async ({ page }) => {
+    for (const path of ["/", "/privacy", "/imprint"]) {
       await page.goto(path);
       const footer = page.locator(".site-footer");
       await expect(footer.locator('a[href="/privacy"]')).toHaveCount(1);
       await expect(footer.locator('a[href="/imprint"]')).toHaveCount(1);
-      await expect(footer.locator('a[href="/contact"]')).toHaveCount(1);
     }
   });
 

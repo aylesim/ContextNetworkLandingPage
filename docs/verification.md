@@ -151,10 +151,6 @@ Expected once deployed:
 - Legal review of the privacy policy and imprint.
 - Confirmation that `hi@contextnet.work` receives and sends from an external
   provider. The address is entered in `site.contact`; delivery is untested.
-- The contact form end to end: the `/api/contact` function is exercised locally
-  with stub requests (validation, honeypot, missing credentials), but **no mail
-  has been sent**. `ZOHO_SMTP_USER` and `ZOHO_SMTP_PASS` are not set in this
-  environment, so SMTP delivery is unproven.
 - A real-device test (iOS Safari, Android Chrome) and a manual screen-reader
   pass. Automated axe and keyboard checks are not a substitute.
 - Lighthouse against the deployed Vercel URL. Local results can differ.

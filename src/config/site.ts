@@ -35,15 +35,14 @@ export const site = {
 
   legal: {
     /**
-     * `true` renders the draft notice on /privacy and /imprint. The operator is
-     * confirmed as the two individuals below; no postal address is published
-     * while the project is not a company. Keep this true until the pages have
-     * had legal review. `docs/production-checklist.md` records the decision and
-     * the residual risk.
+     * `false`: the pages are published, indexable and carry no draft notice.
+     * The wording has not been reviewed by counsel; that risk is recorded in
+     * `docs/production-checklist.md`.
      */
-    draft: true,
-    version: "0.3 (draft)",
-    lastUpdated: "3 December 2026",
+    draft: false,
+
+    version: "1.0",
+    lastUpdated: "5 December 2026",
 
     operatorName: "Context Network",
     operatorDescription:

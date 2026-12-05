@@ -7,7 +7,6 @@ const toc = [
   { href: "#site", label: "What this site is" },
   { href: "#data", label: "What we process" },
   { href: "#survey", label: "The research survey" },
-  { href: "#contact-form", label: "Contact form" },
   { href: "#cookies", label: "Cookies" },
   { href: "#recipients", label: "Who else sees it" },
   { href: "#transfers", label: "Transfers outside the EU" },
@@ -62,9 +61,9 @@ const toc = [
   <h2 id="site">What this site is</h2>
   <p>
     This is a static website that describes Context Network, links to a research
-    survey and offers a contact form. It does not create accounts, provide the
-    product, accept payments or run a content management system. It does not set
-    cookies and does not use analytics or advertising.
+    survey and publishes an email address. It does not create accounts, provide
+    the product, accept payments or run a content management system. It does not
+    set cookies and does not use analytics or advertising.
   </p>
   <p>
     This website is hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA
@@ -108,8 +107,7 @@ const toc = [
       <tr>
         <td>Answering a message you send us</td>
         <td>
-          Your email address and the content of your message, or your name, email
-          address and message if you use the contact form
+          Your email address and the content of your message
         </td>
         <td>
           Art. 6(1)(f) GDPR (our legitimate interest in answering you) or, if
@@ -133,8 +131,8 @@ const toc = [
     not sell personal data.
   </p>
   <p>
-    Messages sent to the published address or through the contact form are
-    handled by Zoho Mail, as described under “Who else sees it”.
+    Messages sent to the published address are handled by Zoho Mail, as described
+    under “Who else sees it”.
   </p>
 
   <h2 id="survey">The research survey</h2>
@@ -180,16 +178,6 @@ const toc = [
     responses from both places 24 months after collection.
   </p>
 
-  <h2 id="contact-form">Contact form</h2>
-  <p>
-    If you use our contact form, we process your name, email address and message
-    to answer you. The form is sent through our hosting provider Vercel and
-    delivered to our mailbox at Zoho Mail; we do not store it in any other
-    database. Legal basis: Art. 6(1)(f) GDPR or, if your message concerns joining
-    the pilot, Art. 6(1)(b) GDPR. We delete messages no later than 12 months
-    after the conversation ends, or sooner on request.
-  </p>
-
   <h2 id="cookies">Cookies and similar technologies</h2>
   <p>
     This website does not set cookies and does not use local storage, session
@@ -232,8 +220,7 @@ const toc = [
     </li>
     <li>
       <strong>Zoho</strong> hosts the mailbox on this domain through Zoho Mail
-      and processes messages you send to the published address or through the
-      contact form. Its
+      and processes messages you send to the published address. Its
       <a
         href="https://www.zoho.com/privacy.html"
         target="_blank"
@@ -304,8 +291,8 @@ const toc = [
   </p>
   <p>
     To exercise these rights, write to
-    <a href={`mailto:${site.contact.privacyEmail}`}>{site.contact.privacyEmail}</a>
-    or use the <a href="/contact">contact form</a>. We answer within one month, as
+    <a href={`mailto:${site.contact.privacyEmail}`}>{site.contact.privacyEmail}</a>.
+    We answer within one month, as
     required by Art. 12(3) GDPR. This period can be extended by two further
     months where necessary, taking into account the complexity and number of
     requests. If so, we will tell you within the first month. You can also
@@ -337,12 +324,10 @@ const toc = [
   <p>
     Write to
     <a href={`mailto:${site.contact.privacyEmail}`}>{site.contact.privacyEmail}</a>
-    or use the <a href="/contact">contact form</a> for any question about this
-    policy, or to exercise a right described above. The provider details are in
-    the <a href="/imprint">imprint</a>.
+    for any question about this policy, or to exercise a right described above.
+    The provider details are in the <a href="/imprint">imprint</a>.
   </p>
   <p>
-    This policy has not yet been reviewed by legal counsel, and the notice at the
-    top of the page stays until it has.
+    This policy has not yet been reviewed by legal counsel.
   </p>
 </LegalLayout>

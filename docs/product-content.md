@@ -25,8 +25,7 @@ state inspected on 1 December 2026.
 | "Our research survey takes about nine minutes." | The live Google Form: "This survey takes about 9 minutes." Checked 1 December 2026. | Verified on the live form. Re-check before publication. |
 | The survey includes an option to express interest in the closed pilot. | The live form has a "closed pilot?" question with Yes / Maybe / No, a pilot follow-up section and an optional email field. Checked 1 December 2026. | Verified on the live form. Re-check before publication. |
 | "Taking the survey does not guarantee a place in the pilot." | The pilot is small and invite-only; the brief asks not to imply admission | True and required. |
-| The site uses no cookies, analytics or tracking scripts. | Implementation: no analytics, no cookie code, no browser storage, no third-party embeds; fonts self-hosted | True for this build. |
-| The contact form sends your name, email and message to our mailbox and is not stored in a database. | `api/contact.js`; no persistence in the function | True. Delivery depends on the Zoho SMTP credentials set in Vercel. |
+| The site uses no cookies, analytics or tracking scripts. Contact is a plain `mailto:` link. | Implementation: no analytics, no cookie code, no browser storage, no third-party embeds; fonts self-hosted | True for this build. |
 | The survey is hosted by Google Forms and opens in a new tab. | `src/config/site.ts` survey URL; the links use `target="_blank"` | True. |
 | The project is developed by Alessandro Miracapillo and Eduardo Pesole, presented on the site as co-founders. | `docs/PROJECT_OVERVIEW.md` §Team records the two founders; the site labels both "co-founder" at the operator’s request | True. The site no longer splits product and operations roles. |
 | "The mark: a web result, a link, and a member." | `docs/PROJECT_OVERVIEW.md` visual direction; `mockup/src/components/Art.tsx` | True to the established brand motif. |

@@ -59,24 +59,50 @@ not infer an entity from the project name or the brand.
 
 ### 3. Legal review
 
-- [ ] Have the privacy policy and imprint reviewed by counsel qualified in
-      German and EU law. The intended framework is § 5 DDG (provider
-      identification), § 18(2) MStV (responsible content), Art. 13 GDPR
-      (privacy notice) and the German cookie/terminal-equipment rules
-      (TDDDG § 25). The site sets no non-essential cookies, so no consent
-      banner is implemented; confirm that conclusion for the final build.
-- [ ] Confirm the legal bases in the privacy table.
-- [ ] Confirm the hosting, survey and email processing descriptions.
-- [ ] Confirm the retention periods now stated: 24 months for survey responses,
-      30 days for Vercel request logs, 12 months after a conversation ends for
-      messages. These are commitments, not placeholders.
-- [ ] Confirm the transfer position for Vercel, Google and Zoho as stated in the
-      transfers list.
-- [ ] Confirm the dispute-resolution statement and the §18(2) MStV line.
-- [ ] Confirm the supervisory authority and the absence of a DPO.
-- [x] Version and date updated in `site.legal` (0.3, 3 December 2026).
+**Published without counsel review on 5 December 2026, at the operator's
+decision.** `site.legal.draft` is `false`, so `/privacy` and `/imprint` are
+indexable and carry no draft notice. The wording has not been reviewed by a
+lawyer. The risk is an Abmahnung from a competitor or a consumer association for
+an incomplete or incorrect legal notice. It is accepted, not removed.
 
-The pages are drafts and say so. Do not remove the draft notice before review.
+The questions that were open have been answered as follows, and the pages reflect
+these answers:
+
+- **GbR.** Two individuals running a project together can form a GbR by
+  operation of law, without registering it. Whether that has happened is a legal
+  question about intent and contribution, not something this repository can
+  decide. The imprint therefore names the two individuals and the postal address
+  and states that there is no registered company. That identification is
+  sufficient for § 5 DDG either way. If a GbR is confirmed, add "GbR" to the
+  provider block; nothing else changes.
+- **Joint controllers (Art. 26 GDPR).** Where two people jointly decide on the
+  purposes and means of the processing, they are joint controllers. They should
+  have a short internal arrangement describing who answers data-subject requests
+  and who maintains the record. No public text changes: the privacy policy
+  already names both as controllers and gives one contact address. The public
+  notice does not have to reproduce the arrangement under Art. 26(2) sentence 2,
+  which only requires the essence to be made available.
+- **§ 36 VSBG.** The obligation to state whether one is willing to take part in
+  consumer arbitration applies to businesses that have consumers as customers.
+  This site is a pre-launch marketing page for a B2B network with no consumer
+  contract and no payment, so no statement is required. If consumer contracts
+  are added, the statement becomes mandatory.
+- **Vercel DPA.** Vercel's data processing addendum is offered to customers who
+  accept it in the dashboard and is generally tied to paid plans. On a free
+  plan, confirm in the dashboard whether the DPA is available; if not, either
+  upgrade or record that the processing relies on Vercel's standard terms. This
+  is an account fact, not a page change.
+
+Remaining checks, for a lawyer if one is ever engaged:
+
+- Every stated legal basis, retention period and transfer safeguard.
+- The TDDDG § 25 conclusion: the site sets no cookies and uses no browser
+  storage, so no consent banner is needed.
+- The §18(2) MStV line and the absence of a DPO under Art. 37 GDPR and § 38
+  BDSG.
+
+- [x] Version and date updated in `site.legal` (1.0, 5 December 2026).
+- [x] Draft notice and `noindex` removed.
 
 ### 4. Survey verification
 
@@ -100,16 +126,15 @@ If the survey changes, update the copy, the privacy policy and
 ### 5. Hosting and data processing
 
 The host is **Vercel**. The site is deployed from the GitHub repository at
-`contextnetworklandingpage.vercel.app`; the production domain `contextnet.work`
-is not attached yet.
+`contextnetworklandingpage.vercel.app`; `contextnet.work` is being attached.
 
 - [x] Chosen production host: Vercel. The Cloudflare Workers configuration was
       removed on 3 December 2026 (`wrangler.jsonc`, `public/_headers`, the
       `wrangler` dependency and the `deploy` scripts).
 - [ ] Confirm the Vercel project owner, plan and team, and the custom domain.
-- [ ] Confirm the Vercel entity, DPA, subprocessors, function regions and log
-      retention for the account actually used. The site is static except for the
-      `/api/contact` serverless function, which sends mail through Zoho SMTP.
+- [ ] Confirm the Vercel entity, DPA, subprocessors, regions and log retention
+      for the account actually used. The site is fully static; no functions are
+      deployed.
 - [ ] Confirm whether Vercel Web Analytics or Speed Insights is enabled. Neither
       is in this build. If one is added, update the privacy policy and the
       consent analysis before enabling it.
@@ -118,13 +143,12 @@ is not attached yet.
 - [ ] Confirm Zoho Mail's DPA, its EU hosting region, its retention and the
       support-access route from India, now that all three are named in the
       privacy policy.
-- [ ] Set `ZOHO_SMTP_USER`, `ZOHO_SMTP_PASS` and `CONTACT_TO` in the Vercel
-      project environment, and confirm the contact form delivers a message.
-- [ ] Confirm the Vercel plan's DPA covers the account. The privacy policy
-      carries a `TODO` comment because the DPA may only cover paid plans.
+- [x] Contact form removed on 5 December 2026 in favour of a plain `mailto:`
+      link. No server function, no SMTP credentials, no stored submissions.
+- [ ] Confirm the Vercel plan's DPA covers the account (see item 3).
 - [ ] Confirm that the security headers and CSP in `vercel.json` are actually
-      served on the production domain, and that `cleanUrls` resolves `/privacy`,
-      `/imprint` and `/contact`.
+      served on the production domain, and that `cleanUrls` resolves `/privacy`
+      and `/imprint`.
 
 ### 6. Domain, DNS and email
 
@@ -179,15 +203,14 @@ Observed on 1 December 2026:
 
 ### 8. Legal pages go live
 
-- [ ] Resolve the postal-address gap in item 1, or accept it in writing.
-- [x] Contact and privacy mailboxes entered (`hi@contextnet.work`).
-- [x] Version and date updated.
-- [ ] Review the rendered pages after the copy changes of 3 December 2026.
-- [ ] Set `site.legal.draft` to `false`.
-- [ ] Rebuild and confirm the draft notice and `noindex` are gone.
-- [ ] Remove the "draft" wording from the pages' copy if it is no longer true
-      (the notice is conditional; the body is otherwise final).
-- [ ] Keep the pages reachable from every page footer.
+- [x] Postal address published.
+- [x] Contact and privacy mailbox entered (`hi@contextnet.work`).
+- [x] Version and date updated (1.0, 5 December 2026).
+- [x] Reviewed the rendered pages.
+- [x] `site.legal.draft` set to `false`.
+- [x] Rebuilt and confirmed the draft notice and `noindex` are gone.
+- [x] Draft wording removed from the pages' copy.
+- [x] The pages are reachable from every page footer.
 
 ### 9. Content accuracy
 

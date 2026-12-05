@@ -52,14 +52,14 @@ npm run lighthouse   # needs a running preview
 4. **Screenshots are labelled.** Every product image is a **Development
    preview** with synthetic data. Do not remove that label or present the
    fictional people as customers.
-5. **The legal pages are drafts until the checklist says otherwise.**
-   `site.legal.draft` controls the visible notice and `noindex`. Do not set it
-   to `false` before counsel review and the confirmed operator details.
-6. **Static, with one exception.** No database, authentication, CMS, analytics,
-   cookies, tracking pixels or embedded third-party form. The only server code
-   is the `/api/contact` function, which forwards the contact form to Zoho Mail
-   over SMTP and stores nothing. The survey stays an external link to Google
-   Forms.
+5. **The legal pages are published.** `site.legal.draft` is `false`, so the
+   draft notice is gone and the pages are indexable. The wording has not been
+   reviewed by counsel; that risk is recorded in `docs/production-checklist.md`.
+   Do not set the flag back to `true` as a way to hide a content question.
+6. **Static only.** No database, authentication, CMS, API server, waitlist,
+   analytics, cookies, tracking pixels, embedded third-party form or server
+   runtime. Contact happens by email and the survey by an external link to
+   Google Forms.
 7. **No dependency on the product repository at build time.** The site imports
    nothing from it. Assets are copied deliberately and documented.
 8. **Performance is part of the design.** Keep the page static, self-host

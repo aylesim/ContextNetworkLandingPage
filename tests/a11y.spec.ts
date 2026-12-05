@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const pages = ["/", "/privacy", "/imprint", "/contact", "/this-page-does-not-exist"];
+const pages = ["/", "/privacy", "/imprint", "/this-page-does-not-exist"];
 
 for (const path of pages) {
   test(`axe: ${path}`, async ({ page }) => {

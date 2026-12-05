@@ -20,7 +20,7 @@ application monorepo, does not import it at build time, and deploys on its own.
 | Framework | Astro 6.4.8, static output |
 | Language | TypeScript, strict |
 | Styling | The product’s plain-CSS tokens, scoped Astro styles |
-| Hosting | Vercel, with one serverless function for the contact form |
+| Hosting | Vercel, static |
 | Images | Astro's Sharp pipeline, WebP, responsive `srcset` |
 | Fonts | Newsreader, Schibsted Grotesk, IBM Plex Mono, self-hosted Latin WOFF2 |
 | JavaScript | One small progressive-enhancement script for the mobile menu |
@@ -89,10 +89,8 @@ src/
   config/site.ts     identity, survey, contact, SEO, legal facts
   content/landing.ts navigation copy, problems, steps, scenarios, status
   layouts/           BaseLayout, LegalLayout
-  pages/             index, privacy, imprint, contact, 404
+  pages/             index, privacy, imprint, 404
   styles/            tokens.css, global.css
-api/
-  contact.js         serverless function: contact form → Zoho SMTP
 docs/
   discovery.md       Phase A findings from the product repository
   design-system.md   extracted tokens and design decisions
@@ -154,8 +152,8 @@ the site.
 ## Deployment
 
 The site is a static Astro build served by **Vercel** at
-`contextnetworklandingpage.vercel.app`. There is no database and no
-authentication. The only server-side code is the `/api/contact` function.
+`contextnetworklandingpage.vercel.app`. It is a static build with no server
+runtime, no database and no authentication.
 
 Configuration lives in [`vercel.json`](vercel.json):
 
@@ -174,13 +172,7 @@ be updated. Header changes only take effect on the next deployment, not in
 
 Deployment is driven by Vercel from the GitHub repository: `main` deploys to
 production, pull requests get preview URLs. Build command `npm run build`,
-output directory `dist`. The `api/` directory is detected automatically as a
-serverless function.
-
-The contact form needs three environment variables in the Vercel project:
-`ZOHO_SMTP_USER`, `ZOHO_SMTP_PASS` and optionally `CONTACT_TO`. They are listed
-in `.env.example` and must never be committed. Without them the form answers
-with a generic error and nothing is logged but the fact of the misconfiguration.
+output directory `dist`.
 
 `.github/workflows/verify.yml` runs the checks on every pull request and on
 `main`. Preview deployments are indexable unless `SITE_NOINDEX=true` is set in
@@ -201,9 +193,9 @@ The last local run, on 3 December 2026:
 | Check | Result |
 | --- | --- |
 | `astro check` | 0 errors, 0 warnings |
-| `npm run build` | 5 pages, static, no errors |
-| Playwright | 36/36 passed |
-| axe (WCAG 2.2 AA tags) | 0 violations on `/`, `/privacy`, `/imprint`, `/contact`, `/404` |
+| `npm run build` | 4 pages, static, no errors |
+| Playwright | 34/34 passed |
+| axe (WCAG 2.2 AA tags) | 0 violations on `/`, `/privacy`, `/imprint`, `/404` |
 | Lighthouse mobile | Performance 100, Accessibility 100, Best Practices 100, SEO 100 |
 | Lighthouse desktop | Performance 100, Accessibility 100, Best Practices 100, SEO 100 |
 | LCP / CLS | 1.2 s / 0 mobile; 0.3 s / 0 desktop |

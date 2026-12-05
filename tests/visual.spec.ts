@@ -18,7 +18,7 @@ for (const width of widths) {
 
   test(`legal pages fit at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ["/privacy", "/imprint", "/contact"]) {
+    for (const path of ["/privacy", "/imprint"]) {
       await page.goto(path);
       const overflow = await page.evaluate(
         () =>
